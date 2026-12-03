@@ -526,6 +526,8 @@ function cardSec(base,d){const t=String((d&&d[0])||'')+' '+String((d&&d[1])||'')
   return L(base+Math.floor(t.replace(/\s/g,'').length/14),base+Math.floor(t.trim().split(/\s+/).length/5));}
 
 /* ==== 介面設定：文字速度、計時、移動、揭曉方式；對話紀錄 ==== */
+/* 暫時關閉「先想一想」：改回 true 即可恢復（設定面板的對應選項也會一起出現） */
+const THINK_ON=false;
 const OPT_KEY='ai210-settings',DEF={speed:'normal',timer:'normal',walk:'walk',reveal:'think',teacher:'off'};
 let OPTS=null;
 function opts(){if(!OPTS){try{OPTS=Object.assign({},DEF,JSON.parse(localStorage.getItem(OPT_KEY)||'{}'))}catch(e){OPTS=Object.assign({},DEF)}}return OPTS}
@@ -552,7 +554,7 @@ function showPanel(){closePanel();const w=document.createElement('div');w.id='sy
    <div class="sp-row"><p>${L('文字速度','Text speed')}</p>${seg('speed',[['slow',L('慢','Slow')],['normal',L('標準','Normal')],['fast',L('快','Fast')],['instant',L('立即','Instant')]])}</div>
    <div class="sp-row"><p>${L('倒數計時','Countdown timers')}</p>${seg('timer',[['normal',L('標準','Normal')],['relaxed',L('寬鬆','Relaxed')],['off',L('關閉','Off')]])}<small>${L('寬鬆給 1.6 倍時間；關閉後突發事件和小遊戲都不限時。','Relaxed gives 1.6× time; Off removes all time limits.')}</small></div>
    <div class="sp-row"><p>${L('移動方式','Getting around')}</p>${seg('walk',[['walk',L('走過去','Walk there')],['skip',L('直接開始','Start right away')]])}<small>${L('直接開始會略過走路，但可能錯過樓層裡的彩蛋。','Skipping the walk saves time but you may miss Easter eggs.')}</small></div>
-   <div class="sp-row"><p>${L('選完之後','After you choose')}</p>${seg('reveal',[['think',L('先猜再揭曉','Guess, then reveal')],['now',L('立即顯示','Show right away')]])}</div>
+   ${THINK_ON?`<div class="sp-row"><p>${L('選完之後','After you choose')}</p>${seg('reveal',[['think',L('先猜再揭曉','Guess, then reveal')],['now',L('立即顯示','Show right away')]])}</div>`:''}
    <div class="sp-row"><p>${L('講師模式','Instructor mode')}</p>${seg('teacher',[['off',L('關閉','Off')],['on',L('開啟','On')]])}<small>${L('開啟後每個選項旁會出現投票計數，可以記錄全班的選擇；也可以跳到任一場景，一個月約 15–20 分鐘，適合當一節課的單元。','Adds vote counters beside each choice to record the class’s picks, and lets you jump to any scene. Each month runs about 15–20 minutes — one lesson unit.')}</small>${opt('teacher')==='on'?teacherTools():''}</div>
    <div class="sp-row"><div class="sp-seg"><button type="button" data-notes>${L('我的反思筆記','My reflections')}</button><button type="button" data-class>${L('課堂紀錄','Class record')}</button></div></div>
    <div class="sp-row"><button class="btn gold sm" type="button" data-log>${L('看對話紀錄','Open dialogue log')}</button></div></div>`;
@@ -577,7 +579,13 @@ function chrome(){ /* 齒輪鈕放在 #app 之外，所有彈窗上面都按得�
 }
 
 /* 選完之後：先猜整體好壞，再揭曉數字 */
-function think(x,sc,c){const S=x.S;if(opt('reveal')!=='think'||c.timeout||sc.kind==='event'||sc.boss)return;
+function think(x,sc,c){const S=x.S;if(c.timeout||sc.kind==='event'||sc.boss)return;
+  if(!THINK_ON){ /* 不猜整體好壞，但保留「本幕重點」小測驗 */
+    const ext=document.getElementById('dext'),nx=document.getElementById('nx');if(!ext||!nx||!sc.lesson)return;
+    const les=[...ext.children].find(el=>el.matches&&el.matches('aside.lesson:not(.chal)'));if(!les)return;
+    les.classList.add('sys-hidden');nx.classList.add('sys-hidden');
+    lessonQuiz(x,sc,les,()=>{nx.classList.remove('sys-hidden');nx.focus({preventScroll:true})});return}
+  if(opt('reveal')!=='think')return;
   const ext=document.getElementById('dext'),nx=document.getElementById('nx');if(!ext||!nx)return;
   const fx=(S.lastFx||[0,0,0]),v=(fx[0]||0)+(fx[1]||0)-(fx[2]||0),truth=v>2?'up':v<-2?'down':'mix';
   const hide=[...ext.children].filter(el=>el!==nx);hide.forEach(el=>el.classList.add('sys-hidden'));nx.classList.add('sys-hidden');
