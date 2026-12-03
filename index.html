@@ -1,4 +1,38 @@
-<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><title>AI 導入 210 天・雙關版</title><meta name="description" content="企業 AI 導入物語：四關 480 天的像素風 3D 經營遊戲，中英雙語。"><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><title>AI 導入 210 天・雙關版</title><meta name="description" content="企業 AI 導入物語：四關 480 天的像素風 3D 經營遊戲，中英雙語。"><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}/* ---- 事件插畫層（CG layer）：探索時用像素 3D 畫面，觸發事件時切到插畫背景＋角色立繪 ---- */
+.cg{position:absolute;inset:0;z-index:4;overflow:hidden;pointer-events:none;background:#0b0f17;opacity:0;transition:opacity .45s ease}
+.cg.in{opacity:1}
+.cg .cgbg{position:absolute;inset:-3%;background-size:cover;background-position:center;transform:scale(1.06);filter:blur(5px) saturate(1.05);transition:transform 1.4s cubic-bezier(.2,.7,.2,1),filter .7s ease,background-image .4s}
+.cg.in .cgbg{transform:scale(1);filter:blur(0) saturate(1.05)}
+.cg .cgbg.night{filter:blur(5px) brightness(.5) saturate(.7) hue-rotate(-8deg)}.cg.in .cgbg.night{filter:blur(0) brightness(.5) saturate(.7) hue-rotate(-8deg)}
+.cg .cgshade{position:absolute;inset:0;background:linear-gradient(transparent 55%,rgba(5,8,14,.55));pointer-events:none}
+.cg .cgstage{position:absolute;left:0;right:0;top:0;bottom:0}
+.cg .cgch{position:absolute;bottom:10%;height:66%;-webkit-mask-image:linear-gradient(#000 78%,transparent 97%);mask-image:linear-gradient(#000 78%,transparent 97%);width:min(40%,420px);transform:translateX(-50%) translateY(14px);opacity:0;
+  transition:opacity .35s ease,transform .45s cubic-bezier(.2,.8,.2,1),filter .3s ease;filter:brightness(.55) saturate(.7)}
+.cg .cgch.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.cg .cgch.on{filter:none;transform:translateX(-50%) translateY(-6px);z-index:2}
+.cg.nar .cgch.show{filter:brightness(.78) saturate(.85)}
+.cg .cgch img{position:absolute;left:0;right:0;bottom:0;width:100%;height:100%;object-fit:contain;object-position:50% 100%;filter:drop-shadow(0 10px 18px rgba(0,0,0,.45))}
+.cg .cgch.ph img{filter:drop-shadow(0 0 0 #1d1722) drop-shadow(0 10px 18px rgba(0,0,0,.45))}
+.cg .cgch.flip img{transform:scaleX(-1)}
+.cg .emo{position:absolute;top:6%;right:14%;font-size:clamp(22px,4.4vw,40px);line-height:1;opacity:0;transform:scale(.4);transition:opacity .2s,transform .3s cubic-bezier(.3,1.6,.5,1);text-shadow:0 2px 0 rgba(0,0,0,.35)}
+.cg .emo.pop{opacity:1;transform:scale(1)}
+.cg .cgtag{position:absolute;top:10px;right:10px;font-size:11px;letter-spacing:.1em;color:#f2ead6;background:rgba(10,14,24,.7);border:1px dashed var(--gold-lo);border-radius:2px;padding:1px 8px;z-index:3}
+.cg .cgplace{position:absolute;top:10px;left:10px;font-family:var(--f-title);font-weight:600;font-size:12.5px;letter-spacing:.06em;color:var(--gold-hi);background:rgba(10,14,24,.72);border:1px solid var(--gold-lo);border-radius:2px;padding:1px 9px;z-index:3;max-width:60%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.view.cg-on .labels,.view.cg-on #obj{visibility:hidden}
+.view.cg-on #dface{display:none}
+.view.cg-on.cg-face #dface{display:block}.view.cg-on.cg-face .dlg{grid-template-columns:auto minmax(0,1fr)}
+.view.cg-on .dlg{grid-template-columns:minmax(0,1fr)}
+.view.cg-on .banner{z-index:6}
+.view.cg-on .dlg .dname{display:inline-block;background:var(--panel-solid);border:2px solid var(--gold);border-radius:3px;padding:0 12px;margin:0 0 6px}
+.view.cg-on .dlg.nar .dname,.view.cg-on .dlg.sys .dname{display:none}
+.cgbtn{border:1px solid var(--line);background:rgba(0,0,0,.25);border-radius:4px;padding:5px 10px;font-size:13px;cursor:pointer}
+.cgbtn[aria-pressed="false"]{color:var(--muted)}
+@media (max-width:560px){.cgbtn .t{display:none}}
+.cgbtn .i{display:none}@media (max-width:560px){.cgbtn .i{display:inline}}
+@media (max-width:560px){.hud-row{flex-wrap:wrap;row-gap:6px}.hud-row .where{display:block!important;flex:0 0 100%;height:0;overflow:hidden}.hud-row .snd{margin-left:auto}}
+@media (prefers-reduced-motion:reduce){.cg,.cg .cgbg,.cg .cgch,.cg .emo{transition:none}}
+
+</style></head><body>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400;700&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;900&family=Press+Start+2P&display=swap">
@@ -328,7 +362,7 @@ table.dt{border-collapse:collapse;width:100%;font-size:13px;font-variant-numeric
 </style>
 <div id="app">
   <header class="hud" id="hud" hidden>
-    <div class="hud-row"><div class="day" id="hd">DAY 001</div><span class="rk" id="hrk">Lv.1 系統工程師</span><span class="hxp" id="hxp">績效 0</span><div class="where" id="hw"></div><button class="snd" type="button" aria-pressed="true">聲音 開</button><button class="lang" type="button" lang="en" aria-label="Switch to English">EN</button><button class="notes-btn" id="nb" type="button">筆記<span class="lg">・彩蛋</span> <span id="nc">0</span></button></div>
+    <div class="hud-row"><div class="day" id="hd">DAY 001</div><span class="rk" id="hrk">Lv.1 系統工程師</span><span class="hxp" id="hxp">績效 0</span><div class="where" id="hw"></div><button class="snd" type="button" aria-pressed="true">聲音 開</button><button class="cgbtn" type="button" aria-pressed="true">插畫 開</button><button class="lang" type="button" lang="en" aria-label="Switch to English">EN</button><button class="notes-btn" id="nb" type="button">筆記<span class="lg">・彩蛋</span> <span id="nc">0</span></button></div>
     <div class="months" id="hm" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
     <div class="meters">
       <div class="meter ma"><div class="lab"><span>採用率</span><b id="va">0%</b></div><div class="bar"><i id="ba"></i></div></div>
@@ -535,6 +569,9 @@ function chrome(){ /* 齒輪鈕放在 #app 之外，所有彈窗上面都按得�
   let g=document.getElementById('sysGear');
   if(!g){g=document.createElement('button');g.id='sysGear';g.type='button';g.className='sysgear';document.body.appendChild(g);g.onclick=e=>{e.stopPropagation();showPanel()}}
   g.textContent=L('⚙ 設定','⚙ Settings');g.setAttribute('aria-label',L('設定','Settings'));
+  /* 手機版：齒輪鈕放在 HUD 正下方，避免蓋住風險值等指標 */
+  const place=()=>{const h=document.getElementById('hud');if(innerWidth<=700&&h&&!h.hidden&&h.getBoundingClientRect().bottom>0){g.style.top=Math.round(h.getBoundingClientRect().bottom+6)+'px'}else g.style.top=''};
+  place();setTimeout(place,300);const hd=document.getElementById('hud');if(hd&&window.ResizeObserver){chrome._ro&&chrome._ro.disconnect();chrome._ro=new ResizeObserver(place);chrome._ro.observe(hd)}if(!chrome._r){chrome._r=1;addEventListener('resize',()=>{clearTimeout(chrome._t);chrome._t=setTimeout(()=>{const x=document.getElementById('sysGear');x&&chrome._p&&chrome._p()},150)})}chrome._p=place;
   const dl=document.getElementById('dlg');
   if(dl&&!document.getElementById('dlogBtn')){dl.insertAdjacentHTML('beforeend',`<button class="btn line sm dlogbtn" id="dlogBtn" type="button">${L('紀錄','Log')}</button>`);document.getElementById('dlogBtn').onclick=e=>{e.stopPropagation();showLog()}}
 }
@@ -1719,7 +1756,7 @@ function bump(fx){['a','t','r'].forEach((k,i)=>{if(!fx[i])return;const el=$('#v'
 
 /* ---- 封面 ---- */
 function title(){
-  phase='cover';if(W3.ok)W3.mode='cover';
+  API.cg&&API.cg.close();phase='cover';if(W3.ok)W3.mode='cover';
   $('#hud').hidden=true;$('#dlg').hidden=true;$('#obj').hidden=true;
   const sv=load(),can=sv&&!sv.done&&sv.started;linked=new Set();
   const cv=$('#cover');cv.hidden=false;
@@ -1756,7 +1793,7 @@ function monthIntro(m,cb){
   S.m=m;S.ms={a:S.a,t:S.t,r:S.r};const M=MONTHS[m],first=SCENES.find(x=>x.m===m);
   const ns=[...new Set(SCENES.filter(x=>x.m===m).map(x=>x.n))],cand=ns.filter(n=>n>=2&&n<ns.length),k=Math.min(cand.length,S.rank>=2?2:1);
   S.evAt=[];while(S.evAt.length<k){const n=cand[Math.random()*cand.length|0];if(!S.evAt.includes(n))S.evAt.push(n)}SYS.monthStart(CTX());
-  hud(first.day,`第 ${m+1} 月・${M.title}`);linked=new Set();phase='menu';if(W3.ok)W3.mode='menu';
+  hud(first.day,`第 ${m+1} 月・${M.title}`);linked=new Set();API.cg&&API.cg.close();phase='menu';if(W3.ok)W3.mode='menu';
   $('#obj').hidden=true;
   const ov=$('#overlay');
   ov.innerHTML=`<div class="frame chapter" role="dialog" aria-modal="true" aria-label="${esc(M.title)}">
@@ -1773,8 +1810,8 @@ function stageScene(j,autoStart){
   if(j<0)return settle(S.m,final);
   const sc=SCENES[j];
   if(sc.m!==S.m)return settle(S.m,()=>monthIntro(sc.m,()=>stageScene(j)));
-  S.i=j;save();curScene=sc;phase='play';
-  const names=speakers(sc),zk=zoneOf(sc.place),night=/空蕩/.test(sc.place);
+  S.i=j;save();curScene=sc;API.cg&&API.cg.close();phase='play';
+  const names=speakers(sc),zk=zoneOf(sc.place),night=/空蕩/.test(sc.place);API.cg&&API.cg.stage(zk);
   hud(sc.day,`第 ${sc.m+1} 月・${MONTHS[sc.m].title}・第 ${sc.n} 幕`);
   if(W3.ok){W3.stage(zk,names,{hour:parseInt(sc.time),night,empty:night,month:sc.m});W3.mode='play';W3.focusNames=null;W3.setTalking(null)}
   const Z=ZONES[zk],who=names[0];
@@ -1794,7 +1831,7 @@ setInterval(()=>{if(phase!=='play'||!W3.ok)return;const b=$('#os');if(b)b.hidden
 function onArrive(){if(elevMode)return rideElevator();if(phase==='play'&&curScene)beginTalk(curScene)}
 let elevMode=false,elevEnd='';
 function toElevator(et){
-  elevEnd=et;elevMode=true;curScene=null;phase='play';
+  elevEnd=et;elevMode=true;curScene=null;API.cg&&API.cg.close();phase='play';
   $('#hud').hidden=false;hud(210,'第 210 天・下班前');
   if(!W3.ok)return rideElevator();
   W3.stage('lobby',[],{hour:18,night:false,empty:false,month:6});W3.mode='play';W3.focusNames=null;W3.setTalking(null);
@@ -1806,7 +1843,7 @@ function toElevator(et){
   $('#og').onclick=()=>{sfx.click();W3.goToTarget()};$('#os').onclick=()=>{sfx.click();rideElevator()};sfx.ping();
 }
 function rideElevator(){
-  if(!elevMode)return;elevMode=false;phase='menu';if(W3.ok){W3.mode='menu';W3.target=null}$('#obj').hidden=true;
+  if(!elevMode)return;elevMode=false;API.cg&&API.cg.close();phase='menu';if(W3.ok){W3.mode='menu';W3.target=null}$('#obj').hidden=true;
   const ov=$('#overlay');
   ov.innerHTML=`<div class="frame chapter elev" role="dialog" aria-modal="true" aria-label="電梯">
     <p class="kicker">第一關 完成 ・ ${esc(elevEnd)}</p><div class="floor" aria-hidden="true"><span id="fl">10</span><i>▲</i></div>
@@ -1821,7 +1858,7 @@ function rideElevator(){
 /* ---- 對話框 ---- */
 const D={lines:[],k:0,typing:false,full:'',done:null,timer:null,p:null,choosing:false};
 function beginTalk(sc){
-  phase='talk';const names=speakers(sc);
+  phase='talk';API.cg&&API.cg.open({lv:1,sc,zone:zoneOf(sc.place||''),zones:ZONES,names:speakers(sc),bust:bustSVG,night:/空蕩|empty/i.test(sc.place||'')});const names=speakers(sc);
   if(W3.ok){W3.mode='talk';W3.target=null;W3.clearTarget();W3.talkFocus(names)}
   $('#obj').hidden=true;linked=new Set();
   const bn=$('#banner');bn.className='banner'+(sc.kind?' '+sc.kind:'');bn.innerHTML=`<p class="kicker">${sc.kind==='event'?'⚡ 突發事件':sc.kind==='chal'?'★'.repeat(sc.star)+' 主管級難題':`第 ${sc.m+1} 月・第 ${sc.n} 幕`}　DAY ${pad(sc.day)} ${sc.time}</p><h3>${esc(sc.title)}</h3><p>${esc(sc.place)}</p>`;
@@ -1835,7 +1872,7 @@ function nextLine(){
   showLine(D.lines[D.k++]);
 }
 function showLine(p){
-  D.p=p;const box=$('#dlg');box.className='dlg frame '+p.k;
+  D.p=p;API.cg&&API.cg.line(p);const box=$('#dlg');box.className='dlg frame '+p.k;
   const nm=p.k==='npc'?p.n:p.k==='me'?(S.name||'你'):p.k==='sys'?'系統提示':'旁白';
   $('#dface').innerHTML=p.k==='npc'?faceHTML(p.n):p.k==='me'?faceHTML('你'):'';
   $('#dname').textContent=nm;$('#dname').style.color=p.k==='npc'?shade(CAST[p.n].c,.35):'';
@@ -1981,7 +2018,7 @@ function bossWord(){if(S.t>=70&&S.r<=15)return '這個月做得很好。你拉�
 function rank(){if(S.t<40&&S.r>=30)return '還有很長的路';if(S.r>=35)return '衝衝衝的推動者';if(S.t>=80&&S.r<=10)return '大家都信任的 PM';if(S.r<=10)return '資安的好朋友';if(S.t>=70)return '會問問題的 PM';return '還在摸索的推動者'}
 const sgn=v=>v>0?'+'+v:v<0?String(v):'±0';
 const meterRows=base=>[['a','採用率','%'],['t','信任度',''],['r','風險值（越低越好）','']].map(([k,l,u])=>`<div class="meter m${k}"><div class="lab"><span>${l}</span><b>${S[k]}${u} <small>${sgn(S[k]-base[k])}</small></b></div><div class="bar"><i style="width:${S[k]}%"></i></div></div>`).join('');
-function settle(m,cb){SYS.monthEnd(CTX(),m);
+function settle(m,cb){SYS.monthEnd(CTX(),m);API.cg&&API.cg.close();
   phase='menu';if(W3.ok)W3.mode='menu';$('#obj').hidden=true;
   const M=MONTHS[m],got=S.un.filter(u=>u.m===m),egg=m===0&&S.f.mei&&S.f.zhang&&S.f.zhi,word=bossWord(),rk=rank();
   const tres=TASKS[m].map((t,i)=>{const id=m+'-'+i,ok=t.ok(S);if(ok&&!S.tasks.includes(id)){S.tasks.push(id);S.xp+=3}return {t:t.t,ok}});
@@ -2018,7 +2055,7 @@ function ending(){
   return ['210 天，才剛開始','這七個月很辛苦，很多事沒有照計畫走。但你現在知道下一次要怎麼做了。'];
 }
 function final(){
-  phase='menu';if(W3.ok){W3.mode='cover';W3.setLight(17,false)}$('#obj').hidden=true;
+  API.cg&&API.cg.close();phase='menu';if(W3.ok){W3.mode='cover';W3.setLight(17,false)}$('#obj').hidden=true;
   const [et,ed]=ending(),_lg=SYS.legacySave(CTX(),ending()[0]),f=S.f,hidden=f.finalSpeech&&f.mei&&f.zhang&&f.zhi;
   const recap=[f.mei&&['小美',`第 ${f.mei} 天被你發現在用免費 AI，後來成了第一位試用者。`],f.zhang&&['張課長',`第 ${f.zhang} 天，你們開始真正對話。後來他成了最常幫 AI 說話的人之一。`],
    f.zhi&&['阿志',`第 ${f.zhi} 天擔心被取代，後來做出了財務部 AI 小抄。`],f.viv&&['Vivian',`第 ${f.viv} 天起，資安從擋路的人變成隊友。`],
@@ -2949,7 +2986,7 @@ function bump(fx){['a','t','r'].forEach((k,i)=>{if(!fx[i])return;const el=$('#v'
 
 /* ---- 封面 ---- */
 function title(){
-  phase='cover';if(W3.ok)W3.mode='cover';
+  API.cg&&API.cg.close();phase='cover';if(W3.ok)W3.mode='cover';
   $('#hud').hidden=true;$('#dlg').hidden=true;$('#obj').hidden=true;
   const sv=load(),can=sv&&!sv.done&&sv.started;linked=new Set();
   const cv=$('#cover');cv.hidden=false;
@@ -2988,7 +3025,7 @@ function monthIntro(m,cb){
   S.m=m;S.ms={a:S.a,t:S.t,r:S.r};const M=MONTHS[m],first=SCENES.find(x=>x.m===m);
   const ns=[...new Set(SCENES.filter(x=>x.m===m).map(x=>x.n))],cand=ns.filter(n=>n>=2&&n<ns.length),k=Math.min(cand.length,S.rank>=2?2:1);
   S.evAt=[];while(S.evAt.length<k){const n=cand[Math.random()*cand.length|0];if(!S.evAt.includes(n))S.evAt.push(n)}SYS.monthStart(CTX());
-  hud(first.day,`第 ${m+1} 月・${M.title}`);linked=new Set();phase='menu';if(W3.ok)W3.mode='menu';
+  hud(first.day,`第 ${m+1} 月・${M.title}`);linked=new Set();API.cg&&API.cg.close();phase='menu';if(W3.ok)W3.mode='menu';
   $('#obj').hidden=true;
   const ov=$('#overlay');
   ov.innerHTML=`<div class="frame chapter" role="dialog" aria-modal="true" aria-label="${esc(M.title)}">
@@ -3005,8 +3042,8 @@ function stageScene(j,autoStart){
   if(j<0)return settle(S.m,final);
   const sc=SCENES[j];
   if(sc.m!==S.m)return settle(S.m,()=>monthIntro(sc.m,()=>stageScene(j)));
-  S.i=j;save();curScene=sc;phase='play';
-  const names=[...new Set(speakers(sc).concat(sc.extras||[]))],zk=zoneOf(sc.place),night=/空蕩/.test(sc.place);
+  S.i=j;save();curScene=sc;API.cg&&API.cg.close();phase='play';
+  const names=[...new Set(speakers(sc).concat(sc.extras||[]))],zk=zoneOf(sc.place),night=/空蕩/.test(sc.place);API.cg&&API.cg.stage(zk);
   hud(sc.day,`第 ${sc.m+1} 月・${MONTHS[sc.m].title}・第 ${sc.n} 幕`);
   if(W3.ok){W3.stage(zk,names,{hour:parseInt(sc.time),night,empty:night,month:sc.m});W3.mode='play';W3.focusNames=null;W3.setTalking(null)}
   const Z=ZONES[zk],who=names[0];
@@ -3028,7 +3065,7 @@ function onArrive(){if(phase==='play'&&curScene)beginTalk(curScene)}
 /* ---- 對話框 ---- */
 const D={lines:[],k:0,typing:false,full:'',done:null,timer:null,p:null,choosing:false};
 function beginTalk(sc){
-  phase='talk';D.gameDone=null;const names=speakers(sc);
+  phase='talk';API.cg&&API.cg.open({lv:2,sc,zone:zoneOf(sc.place||''),zones:ZONES,names:speakers(sc),bust:bustSVG,night:/空蕩|empty/i.test(sc.place||'')});D.gameDone=null;const names=speakers(sc);
   if(W3.ok){W3.mode='talk';W3.target=null;W3.clearTarget();W3.talkFocus(names)}
   $('#obj').hidden=true;linked=new Set();
   const bn=$('#banner');bn.className='banner'+(sc.kind?' '+sc.kind:'');bn.innerHTML=`<p class="kicker">${sc.kind==='event'?'⚡ 突發事件':sc.kind==='chal'?'★'.repeat(sc.star)+' 主管級難題':`第 ${sc.m+1} 月・第 ${sc.n} 幕`}　DAY ${pad(sc.day)} ${sc.time}</p><h3>${esc(sc.title)}</h3><p>${esc(sc.place)}</p>`;
@@ -3042,7 +3079,7 @@ function nextLine(){
   showLine(D.lines[D.k++]);
 }
 function showLine(p){
-  D.p=p;const box=$('#dlg');box.className='dlg frame '+p.k;
+  D.p=p;API.cg&&API.cg.line(p);const box=$('#dlg');box.className='dlg frame '+p.k;
   const nm=p.k==='npc'?p.n:p.k==='me'?(S.name||'你'):p.k==='sys'?'系統提示':'旁白';
   $('#dface').innerHTML=p.k==='npc'?faceHTML(p.n):p.k==='me'?faceHTML('你'):'';
   $('#dname').textContent=nm;$('#dname').style.color=p.k==='npc'?shade(CAST[p.n].c,.35):'';
@@ -3488,7 +3525,7 @@ function bossWord(){if(S.t>=70&&S.r<=15)return '這個月做得很好。資料�
 function rank(){if(S.t<40&&S.r>=30)return '還有很長的路';if(S.r>=35)return '衝太快的煉金師';if(S.a>=80&&S.t>=80)return '大家都信得過的資料人';if(S.r<=10)return '資安的好朋友';if(S.a>=60)return '會煉金的 CoE';return '還在摸索的治理者'}
 const sgn=v=>v>0?'+'+v:v<0?String(v):'±0';
 const meterRows=base=>[['a','資料品質','%'],['t','信任度',''],['r','風險值（越低越好）','']].map(([k,l,u])=>`<div class="meter m${k}"><div class="lab"><span>${l}</span><b>${S[k]}${u} <small>${sgn(S[k]-base[k])}</small></b></div><div class="bar"><i style="width:${S[k]}%"></i></div></div>`).join('');
-function settle(m,cb){SYS.monthEnd(CTX(),m);
+function settle(m,cb){SYS.monthEnd(CTX(),m);API.cg&&API.cg.close();
   phase='menu';if(W3.ok)W3.mode='menu';$('#obj').hidden=true;
   const drift=m<2&&!S.drifted?.[m];if(drift){S.drifted=S.drifted||{};S.drifted[m]=1;S.a=clamp(S.a-3);S.t=clamp(S.t-3);S.r=clamp(S.r+3)}
   const M=MONTHS[m],got=S.un.filter(u=>u.m===m),egg=m===0&&S.f.usecase&&S.f.dict&&S.f.owner,word=bossWord(),rk=rank();
@@ -3528,7 +3565,7 @@ function ending(){
   return ['資料沼澤','AI 助理暫停使用。林總說：「先把資料整理好，我們再談 AI。」90 天學到的事都還在，下一次可以做得更好。'];
 }
 function final(){
-  phase='menu';if(W3.ok){W3.mode='cover';W3.setLight(17,false)}$('#obj').hidden=true;
+  API.cg&&API.cg.close();phase='menu';if(W3.ok){W3.mode='cover';W3.setLight(17,false)}$('#obj').hidden=true;
   const [et,ed]=ending(),_lg=SYS.legacySave(CTX(),ending()[0]),f=S.f,B=S.boss||{},hidden=B.win&&f.dict&&f.owner&&f.perm&&f.metric;
   const recap=[f.dict&&['阿誠',`第 ${f.dict} 天開始，把腦袋裡的規則寫進資料字典，掛名作者。`],f.owner&&['郭課長',`第 ${f.owner} 天答應只顧 5 個關鍵欄位，成了第一位 Data Owner。`],
    f.metric&&['阿志',`第 ${f.metric} 天主持指標字典，讓良率只有一個定義。`],f.perm&&['許博士',`第 ${f.perm} 天打開辦公室的門，推薦了十年份的失效分析報告。`],
@@ -4494,7 +4531,7 @@ function bump(fx){['a','t','r'].forEach((k,i)=>{if(!fx[i])return;const el=$('#v'
 
 /* ---- 封面 ---- */
 function title(){
-  phase='cover';if(W3.ok)W3.mode='cover';
+  API.cg&&API.cg.close();phase='cover';if(W3.ok)W3.mode='cover';
   $('#hud').hidden=true;$('#dlg').hidden=true;$('#obj').hidden=true;
   const sv=load(),can=sv&&!sv.done&&sv.started;linked=new Set();
   const cv=$('#cover');cv.hidden=false;
@@ -4533,7 +4570,7 @@ function monthIntro(m,cb){
   S.m=m;S.ms={a:S.a,t:S.t,r:S.r};const M=MONTHS[m],first=SCENES.find(x=>x.m===m);
   const ns=[...new Set(SCENES.filter(x=>x.m===m).map(x=>x.n))],cand=ns.filter(n=>n>=2&&n<ns.length),k=Math.min(cand.length,S.rank>=2?2:1);
   S.evAt=[];while(S.evAt.length<k){const n=cand[Math.random()*cand.length|0];if(!S.evAt.includes(n))S.evAt.push(n)}SYS.monthStart(CTX());
-  hud(first.day,`第 ${m+1} 月・${M.title}`);linked=new Set();phase='menu';if(W3.ok)W3.mode='menu';
+  hud(first.day,`第 ${m+1} 月・${M.title}`);linked=new Set();API.cg&&API.cg.close();phase='menu';if(W3.ok)W3.mode='menu';
   $('#obj').hidden=true;
   const ov=$('#overlay');
   ov.innerHTML=`<div class="frame chapter" role="dialog" aria-modal="true" aria-label="${esc(M.title)}">
@@ -4550,8 +4587,8 @@ function stageScene(j,autoStart){
   if(j<0)return settle(S.m,final);
   const sc=SCENES[j];
   if(sc.m!==S.m)return settle(S.m,()=>monthIntro(sc.m,()=>stageScene(j)));
-  S.i=j;save();curScene=sc;phase='play';
-  const names=[...new Set(speakers(sc).concat(sc.extras||[]))],zk=zoneOf(sc.place),night=/空蕩/.test(sc.place)||!!sc.night;
+  S.i=j;save();curScene=sc;API.cg&&API.cg.close();phase='play';
+  const names=[...new Set(speakers(sc).concat(sc.extras||[]))],zk=zoneOf(sc.place),night=/空蕩/.test(sc.place)||!!sc.night;API.cg&&API.cg.stage(zk);
   hud(sc.day,`第 ${sc.m+1} 月・${MONTHS[sc.m].title}・第 ${sc.n} 幕`);
   if(W3.ok){W3.stage(zk,names,{hour:parseInt(sc.time),night,empty:/空蕩/.test(sc.place),month:sc.m});W3.mode='play';W3.focusNames=null;W3.setTalking(null)}
   const Z=ZONES[zk],who=names[0];
@@ -4573,7 +4610,7 @@ function onArrive(){if(phase==='play'&&curScene)beginTalk(curScene)}
 /* ---- 對話框 ---- */
 const D={lines:[],k:0,typing:false,full:'',done:null,timer:null,p:null,choosing:false};
 function beginTalk(sc){
-  phase='talk';D.gameDone=null;const names=speakers(sc);
+  phase='talk';API.cg&&API.cg.open({lv:3,sc,zone:zoneOf(sc.place||''),zones:ZONES,names:speakers(sc),bust:bustSVG,night:/空蕩|empty/i.test(sc.place||'')});D.gameDone=null;const names=speakers(sc);
   if(W3.ok){W3.mode='talk';W3.target=null;W3.clearTarget();W3.talkFocus(names)}
   $('#obj').hidden=true;linked=new Set();
   const bn=$('#banner');bn.className='banner'+(sc.kind?' '+sc.kind:'');bn.innerHTML=`<p class="kicker">${sc.kind==='event'?'⚡ 突發事件':sc.kind==='chal'?'★'.repeat(sc.star)+' 主管級難題':`第 ${sc.m+1} 月・第 ${sc.n} 幕`}　DAY ${pad(sc.day)} ${sc.time}</p><h3>${esc(sc.title)}</h3><p>${esc(sc.place)}</p>`;
@@ -4587,7 +4624,7 @@ function nextLine(){
   showLine(D.lines[D.k++]);
 }
 function showLine(p){
-  D.p=p;const box=$('#dlg');box.className='dlg frame '+p.k;
+  D.p=p;API.cg&&API.cg.line(p);const box=$('#dlg');box.className='dlg frame '+p.k;
   const nm=p.k==='npc'?p.n:p.k==='me'?(S.name||'你'):p.k==='sys'?'系統提示':p.k==='mem'?p.lab:'旁白';$('#view').classList.toggle('memo',p.k==='mem');
   $('#dface').innerHTML=p.k==='npc'?faceHTML(p.n):p.k==='me'?faceHTML('你'):'';
   $('#dname').textContent=nm;$('#dname').style.color=p.k==='npc'?shade(CAST[p.n].c,.35):'';
@@ -4965,7 +5002,7 @@ function rank(){if(S.t<40&&S.r>=30)return '還有很長的路';if(S.r>=35)return
 const sgn=v=>v>0?'+'+v:v<0?String(v):'±0';
 const BASE={a:6,t:40,r:18};
 const meterRows=base=>[['a','AI 素養率','%'],['t','信任度',''],['r','風險值（越低越好）','']].map(([k,l,u])=>`<div class="meter m${k}"><div class="lab"><span>${l}</span><b>${S[k]}${u} <small>${sgn(S[k]-base[k])}</small></b></div><div class="bar"><i style="width:${S[k]}%"></i></div></div>`).join('');
-function settle(m,cb){SYS.monthEnd(CTX(),m);
+function settle(m,cb){SYS.monthEnd(CTX(),m);API.cg&&API.cg.close();
   phase='menu';if(W3.ok)W3.mode='menu';$('#obj').hidden=true;
   const drift=m<2&&!S.drifted?.[m];if(drift){S.drifted=S.drifted||{};S.drifted[m]=1;S.a=clamp(S.a-3);S.t=clamp(S.t-3);S.r=clamp(S.r+3)}
   const M=MONTHS[m],got=S.un.filter(u=>u.m===m),egg=m===2&&S.f.meihua2&&S.f.frontline&&S.f.shadow,word=bossWord(),rk=rank();
@@ -5005,7 +5042,7 @@ function ending(){
   return ['訓練時數的幻覺','簽到表越來越厚，每週在用的人還是那幾十個。林總說：「課開了很多，會用的人在哪裡？」90 天學到的事都還在，下一次可以做得更好。'];
 }
 function final(){
-  phase='menu';if(W3.ok){W3.mode='cover';W3.setLight(17,false)}$('#obj').hidden=true;
+  API.cg&&API.cg.close();phase='menu';if(W3.ok){W3.mode='cover';W3.setLight(17,false)}$('#obj').hidden=true;
   const [et,ed]=ending(),_lg=SYS.legacySave(CTX(),ending()[0]),f=S.f,B=S.boss||{},hidden=B.win&&f.cohort&&f.relay&&f.meihua2&&f.frontline;
   const recap=[f.metricLearn&&['Grace',`第 ${f.metricLearn} 天起，把「訓練時數」換成「做出來的成果」。`],f.manager&&['周經理',`第 ${f.manager} 天，比價表從半天縮到 20 分鐘，從此全課輪流去上課。`],
    f.frontline&&['秀琴',`第 ${f.frontline} 天開始，在夜班休息室教「一分鐘一招」。`],f.meihua2&&['美華姐',`第 ${f.meihua2} 天開了「慢慢來班」，規則只有一條：沒有笨問題。`],
@@ -5960,7 +5997,7 @@ function bump(fx){['a','t','r'].forEach((k,i)=>{if(!fx[i])return;const el=$('#v'
 
 /* ---- 封面 ---- */
 function title(){
-  phase='cover';if(W3.ok)W3.mode='cover';
+  API.cg&&API.cg.close();phase='cover';if(W3.ok)W3.mode='cover';
   $('#hud').hidden=true;$('#dlg').hidden=true;$('#obj').hidden=true;
   const sv=load(),can=sv&&!sv.done&&sv.started;linked=new Set();
   const cv=$('#cover');cv.hidden=false;
@@ -5998,7 +6035,7 @@ function monthIntro(m,cb){
   S.m=m;S.ms={a:S.a,t:S.t,r:S.r};const M=MONTHS[m],first=SCENES.find(x=>x.m===m);
   const ns=[...new Set(SCENES.filter(x=>x.m===m).map(x=>x.n))],cand=ns.filter(n=>n>=2&&n<ns.length),k=Math.min(cand.length,S.rank>=2?2:1);
   S.evAt=[];while(S.evAt.length<k){const n=cand[Math.random()*cand.length|0];if(!S.evAt.includes(n))S.evAt.push(n)}SYS.monthStart(CTX());
-  hud(first.day,`第 ${m+1} 月・${M.title}`);linked=new Set();phase='menu';if(W3.ok)W3.mode='menu';
+  hud(first.day,`第 ${m+1} 月・${M.title}`);linked=new Set();API.cg&&API.cg.close();phase='menu';if(W3.ok)W3.mode='menu';
   $('#obj').hidden=true;
   const ov=$('#overlay');
   ov.innerHTML=`<div class="frame chapter" role="dialog" aria-modal="true" aria-label="${esc(M.title)}">
@@ -6015,8 +6052,8 @@ function stageScene(j,autoStart){
   if(j<0)return settle(S.m,final);
   const sc=SCENES[j];
   if(sc.m!==S.m)return settle(S.m,()=>monthIntro(sc.m,()=>stageScene(j)));
-  S.i=j;save();curScene=sc;phase='play';
-  const names=[...new Set(speakers(sc).concat(sc.extras||[]))],zk=zoneOf(sc.place),night=/空蕩/.test(sc.place)||!!sc.night;
+  S.i=j;save();curScene=sc;API.cg&&API.cg.close();phase='play';
+  const names=[...new Set(speakers(sc).concat(sc.extras||[]))],zk=zoneOf(sc.place),night=/空蕩/.test(sc.place)||!!sc.night;API.cg&&API.cg.stage(zk);
   hud(sc.day,`第 ${sc.m+1} 月・${MONTHS[sc.m].title}・第 ${sc.n} 幕`);
   if(W3.ok){W3.stage(zk,names,{hour:parseInt(sc.time),night,empty:/空蕩/.test(sc.place),month:sc.m});W3.mode='play';W3.focusNames=null;W3.setTalking(null)}
   const Z=ZONES[zk],who=names[0];
@@ -6038,7 +6075,7 @@ function onArrive(){if(phase==='play'&&curScene)beginTalk(curScene)}
 /* ---- 對話框 ---- */
 const D={lines:[],k:0,typing:false,full:'',done:null,timer:null,p:null,choosing:false};
 function beginTalk(sc){
-  phase='talk';D.gameDone=null;const names=speakers(sc);
+  phase='talk';API.cg&&API.cg.open({lv:4,sc,zone:zoneOf(sc.place||''),zones:ZONES,names:speakers(sc),bust:bustSVG,night:/空蕩|empty/i.test(sc.place||'')});D.gameDone=null;const names=speakers(sc);
   if(W3.ok){W3.mode='talk';W3.target=null;W3.clearTarget();W3.talkFocus(names)}
   $('#obj').hidden=true;linked=new Set();
   const bn=$('#banner');bn.className='banner'+(sc.kind?' '+sc.kind:'');bn.innerHTML=`<p class="kicker">${sc.kind==='event'?'⚡ 突發事件':sc.kind==='chal'?'★'.repeat(sc.star)+' 主管級難題':`第 ${sc.m+1} 月・第 ${sc.n} 幕`}　DAY ${pad(sc.day)} ${sc.time}</p><h3>${esc(sc.title)}</h3><p>${esc(sc.place)}</p>`;
@@ -6052,7 +6089,7 @@ function nextLine(){
   showLine(D.lines[D.k++]);
 }
 function showLine(p){
-  D.p=p;const box=$('#dlg');box.className='dlg frame '+p.k;
+  D.p=p;API.cg&&API.cg.line(p);const box=$('#dlg');box.className='dlg frame '+p.k;
   const nm=p.k==='npc'?p.n:p.k==='me'?(S.name||'你'):p.k==='sys'?'系統提示':p.k==='mem'?p.lab:'旁白';$('#view').classList.toggle('memo',p.k==='mem');
   $('#dface').innerHTML=p.k==='npc'?faceHTML(p.n):p.k==='me'?faceHTML('你'):'';
   $('#dname').textContent=nm;$('#dname').style.color=p.k==='npc'?shade(CAST[p.n].c,.35):'';
@@ -6466,7 +6503,7 @@ function rank(){if(S.t<40&&S.r>=30)return '還有很長的路';if(S.r>=35)return
 const sgn=v=>v>0?'+'+v:v<0?String(v):'±0';
 const BASE={a:10,t:40,r:18};
 const meterRows=base=>[['a','價值兌現率','%'],['t','信任度',''],['r','風險值（越低越好）','']].map(([k,l,u])=>`<div class="meter m${k}"><div class="lab"><span>${l}</span><b>${S[k]}${u} <small>${sgn(S[k]-base[k])}</small></b></div><div class="bar"><i style="width:${S[k]}%"></i></div></div>`).join('');
-function settle(m,cb){SYS.monthEnd(CTX(),m);
+function settle(m,cb){SYS.monthEnd(CTX(),m);API.cg&&API.cg.close();
   phase='menu';if(W3.ok)W3.mode='menu';$('#obj').hidden=true;
   const drift=m<2&&!S.drifted?.[m];if(drift){S.drifted=S.drifted||{};S.drifted[m]=1;S.a=clamp(S.a-3);S.t=clamp(S.t-3);S.r=clamp(S.r+3)}
   const M=MONTHS[m],got=S.un.filter(u=>u.m===m),egg=m===1&&S.f.valueTree&&S.f.roi3&&S.f.revAttr,word=bossWord(),rk=rank();
@@ -6507,7 +6544,7 @@ function ending(){
   return ['燒錢的玩具','董事長：「480 天，我們買到了很多 Token。」AI 預算降回維持水位。90 天學到的事都還在，下一次可以算得更清楚。'];
 }
 function final(){
-  phase='menu';if(W3.ok){W3.mode='cover';W3.setLight(17,false)}$('#obj').hidden=true;
+  API.cg&&API.cg.close();phase='menu';if(W3.ok){W3.mode='cover';W3.setLight(17,false)}$('#obj').hidden=true;
   const [et,ed]=ending(),_lg=SYS.legacySave(CTX(),ending()[0]),f=S.f,B=S.boss||{},hidden=B.win&&f.guard&&f.roi3&&f.revAttr&&f.freeTier&&f.onePage;
   const recap=[f.costTag&&['阿傑',`第 ${f.costTag} 天起，把一行帳單拆成每一次呼叫的標籤。`],f.guard&&['周經理',`第 ${f.guard} 天，那張 47 萬的採購單之後，每個 Agent 都有了剎車。`],
    f.smartToken&&['小安',`第 ${f.smartToken} 天，把 500 頁手冊換成相關的 3 頁。`],f.roi3&&['Linda',`第 ${f.roi3} 天，在 ROI 160% 的報告上簽了名。`],
@@ -7662,7 +7699,7 @@ function bump(fx){['a','t','r'].forEach((k,i)=>{if(!fx[i])return;const el=$('#v'
 
 /* ---- 封面 ---- */
 function title(){
-  phase='cover';if(W3.ok)W3.mode='cover';
+  API.cg&&API.cg.close();phase='cover';if(W3.ok)W3.mode='cover';
   $('#hud').hidden=true;$('#dlg').hidden=true;$('#obj').hidden=true;
   const sv=load(),can=sv&&!sv.done&&sv.started;linked=new Set();
   const cv=$('#cover');cv.hidden=false;
@@ -7699,7 +7736,7 @@ function monthIntro(m,cb){
   S.m=m;S.ms={a:S.a,t:S.t,r:S.r};const M=MONTHS[m],first=SCENES.find(x=>x.m===m);
   const ns=[...new Set(SCENES.filter(x=>x.m===m).map(x=>x.n))],cand=ns.filter(n=>n>=2&&n<ns.length),k=Math.min(cand.length,S.rank>=2?2:1);
   S.evAt=[];while(S.evAt.length<k){const n=cand[Math.random()*cand.length|0];if(!S.evAt.includes(n))S.evAt.push(n)}SYS.monthStart(CTX());
-  hud(first.day,`Month ${m+1} · ${M.title}`);linked=new Set();phase='menu';if(W3.ok)W3.mode='menu';
+  hud(first.day,`Month ${m+1} · ${M.title}`);linked=new Set();API.cg&&API.cg.close();phase='menu';if(W3.ok)W3.mode='menu';
   $('#obj').hidden=true;
   const ov=$('#overlay');
   ov.innerHTML=`<div class="frame chapter" role="dialog" aria-modal="true" aria-label="${esc(M.title)}">
@@ -7716,8 +7753,8 @@ function stageScene(j,autoStart){
   if(j<0)return settle(S.m,final);
   const sc=SCENES[j];
   if(sc.m!==S.m)return settle(S.m,()=>monthIntro(sc.m,()=>stageScene(j)));
-  S.i=j;save();curScene=sc;phase='play';
-  const names=speakers(sc),zk=zoneOf(sc.place),night=/空蕩|empty/i.test(sc.place);
+  S.i=j;save();curScene=sc;API.cg&&API.cg.close();phase='play';
+  const names=speakers(sc),zk=zoneOf(sc.place),night=/空蕩|empty/i.test(sc.place);API.cg&&API.cg.stage(zk);
   hud(sc.day,`Month ${sc.m+1} · ${MONTHS[sc.m].title} · Scene ${sc.n}`);
   if(W3.ok){W3.stage(zk,names,{hour:parseInt(sc.time),night,empty:night,month:sc.m});W3.mode='play';W3.focusNames=null;W3.setTalking(null)}
   const Z=ZONES[zk],who=names[0];
@@ -7737,7 +7774,7 @@ setInterval(()=>{if(phase!=='play'||!W3.ok)return;const b=$('#os');if(b)b.hidden
 function onArrive(){if(elevMode)return rideElevator();if(phase==='play'&&curScene)beginTalk(curScene)}
 let elevMode=false,elevEnd='';
 function toElevator(et){
-  elevEnd=et;elevMode=true;curScene=null;phase='play';
+  elevEnd=et;elevMode=true;curScene=null;API.cg&&API.cg.close();phase='play';
   $('#hud').hidden=false;hud(210,'Day 210 · Before Leaving');
   if(!W3.ok)return rideElevator();
   W3.stage('lobby',[],{hour:18,night:false,empty:false,month:6});W3.mode='play';W3.focusNames=null;W3.setTalking(null);
@@ -7749,7 +7786,7 @@ function toElevator(et){
   $('#og').onclick=()=>{sfx.click();W3.goToTarget()};$('#os').onclick=()=>{sfx.click();rideElevator()};sfx.ping();
 }
 function rideElevator(){
-  if(!elevMode)return;elevMode=false;phase='menu';if(W3.ok){W3.mode='menu';W3.target=null}$('#obj').hidden=true;
+  if(!elevMode)return;elevMode=false;API.cg&&API.cg.close();phase='menu';if(W3.ok){W3.mode='menu';W3.target=null}$('#obj').hidden=true;
   const ov=$('#overlay');
   ov.innerHTML=`<div class="frame chapter elev" role="dialog" aria-modal="true" aria-label="Elevator">
     <p class="kicker">Level 1 Complete ・ ${esc(elevEnd)}</p><div class="floor" aria-hidden="true"><span id="fl">10</span><i>▲</i></div>
@@ -7764,7 +7801,7 @@ function rideElevator(){
 /* ---- 對話框 ---- */
 const D={lines:[],k:0,typing:false,full:'',done:null,timer:null,p:null,choosing:false};
 function beginTalk(sc){
-  phase='talk';const names=speakers(sc);
+  phase='talk';API.cg&&API.cg.open({lv:1,sc,zone:zoneOf(sc.place||''),zones:ZONES,names:speakers(sc),bust:bustSVG,night:/空蕩|empty/i.test(sc.place||'')});const names=speakers(sc);
   if(W3.ok){W3.mode='talk';W3.target=null;W3.clearTarget();W3.talkFocus(names)}
   $('#obj').hidden=true;linked=new Set();
   const bn=$('#banner');bn.className='banner'+(sc.kind?' '+sc.kind:'');bn.innerHTML=`<p class="kicker">${sc.kind==='event'?'⚡ Surprise Event':sc.kind==='chal'?'★'.repeat(sc.star)+' Manager-Level Dilemma':`Month ${sc.m+1} · Scene ${sc.n}`} DAY ${pad(sc.day)} ${sc.time}</p><h3>${esc(sc.title)}</h3><p>${esc(sc.place)}</p>`;
@@ -7778,7 +7815,7 @@ function nextLine(){
   showLine(D.lines[D.k++]);
 }
 function showLine(p){
-  D.p=p;const box=$('#dlg');box.className='dlg frame '+p.k;
+  D.p=p;API.cg&&API.cg.line(p);const box=$('#dlg');box.className='dlg frame '+p.k;
   const nm=p.k==='npc'?p.n:p.k==='me'?(S.name||'You'):p.k==='sys'?'System':'Narrator';
   $('#dface').innerHTML=p.k==='npc'?faceHTML(p.n):p.k==='me'?faceHTML('You'):'';
   $('#dname').textContent=nm;$('#dname').style.color=p.k==='npc'?shade(CAST[p.n].c,.35):'';
@@ -7924,7 +7961,7 @@ function bossWord(){if(S.t>=70&&S.r<=15)return 'Great month. You won allies and 
 function rank(){if(S.t<40&&S.r>=30)return 'A Long Road Ahead';if(S.r>=35)return 'Full-Speed Driver';if(S.t>=80&&S.r<=10)return 'The PM Everyone Trusts';if(S.r<=10)return 'Security\'s Best Friend';if(S.t>=70)return 'The PM Who Asks Questions';return 'Still Finding the Way'}
 const sgn=v=>v>0?'+'+v:v<0?String(v):'±0';
 const meterRows=base=>[['a','Adoption','%'],['t','Trust',''],['r','Risk (lower is better)','']].map(([k,l,u])=>`<div class="meter m${k}"><div class="lab"><span>${l}</span><b>${S[k]}${u} <small>${sgn(S[k]-base[k])}</small></b></div><div class="bar"><i style="width:${S[k]}%"></i></div></div>`).join('');
-function settle(m,cb){SYS.monthEnd(CTX(),m);
+function settle(m,cb){SYS.monthEnd(CTX(),m);API.cg&&API.cg.close();
   phase='menu';if(W3.ok)W3.mode='menu';$('#obj').hidden=true;
   const M=MONTHS[m],got=S.un.filter(u=>u.m===m),egg=m===0&&S.f.mei&&S.f.zhang&&S.f.zhi,word=bossWord(),rk=rank();
   const tres=TASKS[m].map((t,i)=>{const id=m+'-'+i,ok=t.ok(S);if(ok&&!S.tasks.includes(id)){S.tasks.push(id);S.xp+=3}return {t:t.t,ok}});
@@ -7966,7 +8003,7 @@ function ending(){
   return ['210 Days Is Just the Start','These seven months were hard, and many things didn\'t go to plan. But now you know how to do it next time.'];
 }
 function final(){
-  phase='menu';if(W3.ok){W3.mode='cover';W3.setLight(17,false)}$('#obj').hidden=true;
+  API.cg&&API.cg.close();phase='menu';if(W3.ok){W3.mode='cover';W3.setLight(17,false)}$('#obj').hidden=true;
   const [et,ed]=ending(),_lg=SYS.legacySave(CTX(),ending()[0]),f=S.f,hidden=f.finalSpeech&&f.mei&&f.zhang&&f.zhi;
   const recap=[f.mei&&['Mei',`Caught using free AI on Day ${f.mei}; later became the first tester.`],f.zhang&&['Chief Chang',`On Day ${f.zhang} you started really talking. He later became one of AI's most vocal supporters.`],
    f.zhi&&['Jimmy',`Worried about being replaced on Day ${f.zhi}; later made Finance's AI cheat sheet.`],f.viv&&['Vivian',`From Day ${f.viv}, Security went from roadblock to teammate.`],
@@ -8901,7 +8938,7 @@ function bump(fx){['a','t','r'].forEach((k,i)=>{if(!fx[i])return;const el=$('#v'
 
 /* ---- 封面 ---- */
 function title(){
-  phase='cover';if(W3.ok)W3.mode='cover';
+  API.cg&&API.cg.close();phase='cover';if(W3.ok)W3.mode='cover';
   $('#hud').hidden=true;$('#dlg').hidden=true;$('#obj').hidden=true;
   const sv=load(),can=sv&&!sv.done&&sv.started;linked=new Set();
   const cv=$('#cover');cv.hidden=false;
@@ -8940,7 +8977,7 @@ function monthIntro(m,cb){
   S.m=m;S.ms={a:S.a,t:S.t,r:S.r};const M=MONTHS[m],first=SCENES.find(x=>x.m===m);
   const ns=[...new Set(SCENES.filter(x=>x.m===m).map(x=>x.n))],cand=ns.filter(n=>n>=2&&n<ns.length),k=Math.min(cand.length,S.rank>=2?2:1);
   S.evAt=[];while(S.evAt.length<k){const n=cand[Math.random()*cand.length|0];if(!S.evAt.includes(n))S.evAt.push(n)}SYS.monthStart(CTX());
-  hud(first.day,`Month ${m+1} · ${M.title}`);linked=new Set();phase='menu';if(W3.ok)W3.mode='menu';
+  hud(first.day,`Month ${m+1} · ${M.title}`);linked=new Set();API.cg&&API.cg.close();phase='menu';if(W3.ok)W3.mode='menu';
   $('#obj').hidden=true;
   const ov=$('#overlay');
   ov.innerHTML=`<div class="frame chapter" role="dialog" aria-modal="true" aria-label="${esc(M.title)}">
@@ -8957,8 +8994,8 @@ function stageScene(j,autoStart){
   if(j<0)return settle(S.m,final);
   const sc=SCENES[j];
   if(sc.m!==S.m)return settle(S.m,()=>monthIntro(sc.m,()=>stageScene(j)));
-  S.i=j;save();curScene=sc;phase='play';
-  const names=[...new Set(speakers(sc).concat(sc.extras||[]))],zk=zoneOf(sc.place),night=/空蕩|empty/i.test(sc.place);
+  S.i=j;save();curScene=sc;API.cg&&API.cg.close();phase='play';
+  const names=[...new Set(speakers(sc).concat(sc.extras||[]))],zk=zoneOf(sc.place),night=/空蕩|empty/i.test(sc.place);API.cg&&API.cg.stage(zk);
   hud(sc.day,`Month ${sc.m+1} · ${MONTHS[sc.m].title} · Scene ${sc.n}`);
   if(W3.ok){W3.stage(zk,names,{hour:parseInt(sc.time),night,empty:night,month:sc.m});W3.mode='play';W3.focusNames=null;W3.setTalking(null)}
   const Z=ZONES[zk],who=names[0];
@@ -8980,7 +9017,7 @@ function onArrive(){if(phase==='play'&&curScene)beginTalk(curScene)}
 /* ---- 對話框 ---- */
 const D={lines:[],k:0,typing:false,full:'',done:null,timer:null,p:null,choosing:false};
 function beginTalk(sc){
-  phase='talk';D.gameDone=null;const names=speakers(sc);
+  phase='talk';API.cg&&API.cg.open({lv:2,sc,zone:zoneOf(sc.place||''),zones:ZONES,names:speakers(sc),bust:bustSVG,night:/空蕩|empty/i.test(sc.place||'')});D.gameDone=null;const names=speakers(sc);
   if(W3.ok){W3.mode='talk';W3.target=null;W3.clearTarget();W3.talkFocus(names)}
   $('#obj').hidden=true;linked=new Set();
   const bn=$('#banner');bn.className='banner'+(sc.kind?' '+sc.kind:'');bn.innerHTML=`<p class="kicker">${sc.kind==='event'?'⚡ Surprise Event':sc.kind==='chal'?'★'.repeat(sc.star)+' Manager-Level Dilemma':`Month ${sc.m+1} · Scene ${sc.n}`} DAY ${pad(sc.day)} ${sc.time}</p><h3>${esc(sc.title)}</h3><p>${esc(sc.place)}</p>`;
@@ -8994,7 +9031,7 @@ function nextLine(){
   showLine(D.lines[D.k++]);
 }
 function showLine(p){
-  D.p=p;const box=$('#dlg');box.className='dlg frame '+p.k;
+  D.p=p;API.cg&&API.cg.line(p);const box=$('#dlg');box.className='dlg frame '+p.k;
   const nm=p.k==='npc'?p.n:p.k==='me'?(S.name||'You'):p.k==='sys'?'System':'Narrator';
   $('#dface').innerHTML=p.k==='npc'?faceHTML(p.n):p.k==='me'?faceHTML('You'):'';
   $('#dname').textContent=nm;$('#dname').style.color=p.k==='npc'?shade(CAST[p.n].c,.35):'';
@@ -9440,7 +9477,7 @@ function bossWord(){if(S.t>=70&&S.r<=15)return 'Great month. The data is clean, 
 function rank(){if(S.t<40&&S.r>=30)return 'A Long Road Ahead';if(S.r>=35)return 'The Alchemist Who Rushed';if(S.a>=80&&S.t>=80)return 'The Data Person Everyone Trusts';if(S.r<=10)return 'Security\'s Best Friend';if(S.a>=60)return 'The CoE That Can Do Alchemy';return 'Still Finding the Way'}
 const sgn=v=>v>0?'+'+v:v<0?String(v):'±0';
 const meterRows=base=>[['a','Data Quality','%'],['t','Trust',''],['r','Risk (lower is better)','']].map(([k,l,u])=>`<div class="meter m${k}"><div class="lab"><span>${l}</span><b>${S[k]}${u} <small>${sgn(S[k]-base[k])}</small></b></div><div class="bar"><i style="width:${S[k]}%"></i></div></div>`).join('');
-function settle(m,cb){SYS.monthEnd(CTX(),m);
+function settle(m,cb){SYS.monthEnd(CTX(),m);API.cg&&API.cg.close();
   phase='menu';if(W3.ok)W3.mode='menu';$('#obj').hidden=true;
   const drift=m<2&&!S.drifted?.[m];if(drift){S.drifted=S.drifted||{};S.drifted[m]=1;S.a=clamp(S.a-3);S.t=clamp(S.t-3);S.r=clamp(S.r+3)}
   const M=MONTHS[m],got=S.un.filter(u=>u.m===m),egg=m===0&&S.f.usecase&&S.f.dict&&S.f.owner,word=bossWord(),rk=rank();
@@ -9485,7 +9522,7 @@ function ending(){
   return ['Data Swamp','The AI assistant is suspended. President Lin says: “Get the data in order first. Then we\'ll talk about AI.” Everything learned in 90 days is still there; next time can be better.'];
 }
 function final(){
-  phase='menu';if(W3.ok){W3.mode='cover';W3.setLight(17,false)}$('#obj').hidden=true;
+  API.cg&&API.cg.close();phase='menu';if(W3.ok){W3.mode='cover';W3.setLight(17,false)}$('#obj').hidden=true;
   const [et,ed]=ending(),_lg=SYS.legacySave(CTX(),ending()[0]),f=S.f,B=S.boss||{},hidden=B.win&&f.dict&&f.owner&&f.perm&&f.metric;
   const recap=[f.dict&&['Sam',`From Day ${f.dict}, wrote the rules in his head into the data dictionary, as credited author.`],f.owner&&['Chief Kuo',`On Day ${f.owner}, agreed to watch just 5 key fields and became the first Data Owner.`],
    f.metric&&['Jimmy',`On Day ${f.metric}, took charge of the metrics dictionary so yield has one definition.`],f.perm&&['Dr. Hsu',`On Day ${f.perm}, opened his office door and volunteered ten years of failure analysis reports.`],
@@ -10456,7 +10493,7 @@ function bump(fx){['a','t','r'].forEach((k,i)=>{if(!fx[i])return;const el=$('#v'
 
 /* ---- 封面 ---- */
 function title(){
-  phase='cover';if(W3.ok)W3.mode='cover';
+  API.cg&&API.cg.close();phase='cover';if(W3.ok)W3.mode='cover';
   $('#hud').hidden=true;$('#dlg').hidden=true;$('#obj').hidden=true;
   const sv=load(),can=sv&&!sv.done&&sv.started;linked=new Set();
   const cv=$('#cover');cv.hidden=false;
@@ -10495,7 +10532,7 @@ function monthIntro(m,cb){
   S.m=m;S.ms={a:S.a,t:S.t,r:S.r};const M=MONTHS[m],first=SCENES.find(x=>x.m===m);
   const ns=[...new Set(SCENES.filter(x=>x.m===m).map(x=>x.n))],cand=ns.filter(n=>n>=2&&n<ns.length),k=Math.min(cand.length,S.rank>=2?2:1);
   S.evAt=[];while(S.evAt.length<k){const n=cand[Math.random()*cand.length|0];if(!S.evAt.includes(n))S.evAt.push(n)}SYS.monthStart(CTX());
-  hud(first.day,`Month ${m+1} · ${M.title}`);linked=new Set();phase='menu';if(W3.ok)W3.mode='menu';
+  hud(first.day,`Month ${m+1} · ${M.title}`);linked=new Set();API.cg&&API.cg.close();phase='menu';if(W3.ok)W3.mode='menu';
   $('#obj').hidden=true;
   const ov=$('#overlay');
   ov.innerHTML=`<div class="frame chapter" role="dialog" aria-modal="true" aria-label="${esc(M.title)}">
@@ -10512,8 +10549,8 @@ function stageScene(j,autoStart){
   if(j<0)return settle(S.m,final);
   const sc=SCENES[j];
   if(sc.m!==S.m)return settle(S.m,()=>monthIntro(sc.m,()=>stageScene(j)));
-  S.i=j;save();curScene=sc;phase='play';
-  const names=[...new Set(speakers(sc).concat(sc.extras||[]))],zk=zoneOf(sc.place),night=/空蕩|empty/i.test(sc.place)||!!sc.night;
+  S.i=j;save();curScene=sc;API.cg&&API.cg.close();phase='play';
+  const names=[...new Set(speakers(sc).concat(sc.extras||[]))],zk=zoneOf(sc.place),night=/空蕩|empty/i.test(sc.place)||!!sc.night;API.cg&&API.cg.stage(zk);
   hud(sc.day,`Month ${sc.m+1} · ${MONTHS[sc.m].title} · Scene ${sc.n}`);
   if(W3.ok){W3.stage(zk,names,{hour:parseInt(sc.time),night,empty:/空蕩|empty/i.test(sc.place),month:sc.m});W3.mode='play';W3.focusNames=null;W3.setTalking(null)}
   const Z=ZONES[zk],who=names[0];
@@ -10535,7 +10572,7 @@ function onArrive(){if(phase==='play'&&curScene)beginTalk(curScene)}
 /* ---- 對話框 ---- */
 const D={lines:[],k:0,typing:false,full:'',done:null,timer:null,p:null,choosing:false};
 function beginTalk(sc){
-  phase='talk';D.gameDone=null;const names=speakers(sc);
+  phase='talk';API.cg&&API.cg.open({lv:3,sc,zone:zoneOf(sc.place||''),zones:ZONES,names:speakers(sc),bust:bustSVG,night:/空蕩|empty/i.test(sc.place||'')});D.gameDone=null;const names=speakers(sc);
   if(W3.ok){W3.mode='talk';W3.target=null;W3.clearTarget();W3.talkFocus(names)}
   $('#obj').hidden=true;linked=new Set();
   const bn=$('#banner');bn.className='banner'+(sc.kind?' '+sc.kind:'');bn.innerHTML=`<p class="kicker">${sc.kind==='event'?'⚡ Surprise Event':sc.kind==='chal'?'★'.repeat(sc.star)+' Manager-Level Dilemma':`Month ${sc.m+1} · Scene ${sc.n}`} DAY ${pad(sc.day)} ${sc.time}</p><h3>${esc(sc.title)}</h3><p>${esc(sc.place)}</p>`;
@@ -10549,7 +10586,7 @@ function nextLine(){
   showLine(D.lines[D.k++]);
 }
 function showLine(p){
-  D.p=p;const box=$('#dlg');box.className='dlg frame '+p.k;
+  D.p=p;API.cg&&API.cg.line(p);const box=$('#dlg');box.className='dlg frame '+p.k;
   const nm=p.k==='npc'?p.n:p.k==='me'?(S.name||'You'):p.k==='sys'?'System':p.k==='mem'?p.lab:'Narrator';$('#view').classList.toggle('memo',p.k==='mem');
   $('#dface').innerHTML=p.k==='npc'?faceHTML(p.n):p.k==='me'?faceHTML('You'):'';
   $('#dname').textContent=nm;$('#dname').style.color=p.k==='npc'?shade(CAST[p.n].c,.35):'';
@@ -10927,7 +10964,7 @@ function rank(){if(S.t<40&&S.r>=30)return 'A Long Road Ahead';if(S.r>=35)return 
 const sgn=v=>v>0?'+'+v:v<0?String(v):'±0';
 const BASE={a:6,t:40,r:18};
 const meterRows=base=>[['a','AI Literacy','%'],['t','Trust',''],['r','Risk (lower is better)','']].map(([k,l,u])=>`<div class="meter m${k}"><div class="lab"><span>${l}</span><b>${S[k]}${u} <small>${sgn(S[k]-base[k])}</small></b></div><div class="bar"><i style="width:${S[k]}%"></i></div></div>`).join('');
-function settle(m,cb){SYS.monthEnd(CTX(),m);
+function settle(m,cb){SYS.monthEnd(CTX(),m);API.cg&&API.cg.close();
   phase='menu';if(W3.ok)W3.mode='menu';$('#obj').hidden=true;
   const drift=m<2&&!S.drifted?.[m];if(drift){S.drifted=S.drifted||{};S.drifted[m]=1;S.a=clamp(S.a-3);S.t=clamp(S.t-3);S.r=clamp(S.r+3)}
   const M=MONTHS[m],got=S.un.filter(u=>u.m===m),egg=m===2&&S.f.meihua2&&S.f.frontline&&S.f.shadow,word=bossWord(),rk=rank();
@@ -10972,7 +11009,7 @@ function ending(){
   return ['The Training-Hours Illusion','The sign-in sheets get thicker, but weekly users are still a few dozen. President Lin says: “We ran lots of classes. Where are the people who can use it?” Everything learned in 90 days is still there; next time can be better.'];
 }
 function final(){
-  phase='menu';if(W3.ok){W3.mode='cover';W3.setLight(17,false)}$('#obj').hidden=true;
+  API.cg&&API.cg.close();phase='menu';if(W3.ok){W3.mode='cover';W3.setLight(17,false)}$('#obj').hidden=true;
   const [et,ed]=ending(),_lg=SYS.legacySave(CTX(),ending()[0]),f=S.f,B=S.boss||{},hidden=B.win&&f.cohort&&f.relay&&f.meihua2&&f.frontline;
   const recap=[f.metricLearn&&['Grace',`From Day ${f.metricLearn}, replaced “training hours” with “results produced.”`],f.manager&&['Manager Chou',`On Day ${f.manager}, the price comparison went from half a day to 20 minutes, and the whole section started taking turns in class.`],
    f.frontline&&['Helen',`From Day ${f.frontline}, taught “one tip a minute” in the Night-Shift Break Room.`],f.meihua2&&['Auntie May',`On Day ${f.meihua2}, started the “Take-It-Slow Class” with one rule: no stupid questions.`],
@@ -11932,7 +11969,7 @@ function bump(fx){['a','t','r'].forEach((k,i)=>{if(!fx[i])return;const el=$('#v'
 
 /* ---- 封面 ---- */
 function title(){
-  phase='cover';if(W3.ok)W3.mode='cover';
+  API.cg&&API.cg.close();phase='cover';if(W3.ok)W3.mode='cover';
   $('#hud').hidden=true;$('#dlg').hidden=true;$('#obj').hidden=true;
   const sv=load(),can=sv&&!sv.done&&sv.started;linked=new Set();
   const cv=$('#cover');cv.hidden=false;
@@ -11970,7 +12007,7 @@ function monthIntro(m,cb){
   S.m=m;S.ms={a:S.a,t:S.t,r:S.r};const M=MONTHS[m],first=SCENES.find(x=>x.m===m);
   const ns=[...new Set(SCENES.filter(x=>x.m===m).map(x=>x.n))],cand=ns.filter(n=>n>=2&&n<ns.length),k=Math.min(cand.length,S.rank>=2?2:1);
   S.evAt=[];while(S.evAt.length<k){const n=cand[Math.random()*cand.length|0];if(!S.evAt.includes(n))S.evAt.push(n)}SYS.monthStart(CTX());
-  hud(first.day,`Month ${m+1} · ${M.title}`);linked=new Set();phase='menu';if(W3.ok)W3.mode='menu';
+  hud(first.day,`Month ${m+1} · ${M.title}`);linked=new Set();API.cg&&API.cg.close();phase='menu';if(W3.ok)W3.mode='menu';
   $('#obj').hidden=true;
   const ov=$('#overlay');
   ov.innerHTML=`<div class="frame chapter" role="dialog" aria-modal="true" aria-label="${esc(M.title)}">
@@ -11987,8 +12024,8 @@ function stageScene(j,autoStart){
   if(j<0)return settle(S.m,final);
   const sc=SCENES[j];
   if(sc.m!==S.m)return settle(S.m,()=>monthIntro(sc.m,()=>stageScene(j)));
-  S.i=j;save();curScene=sc;phase='play';
-  const names=[...new Set(speakers(sc).concat(sc.extras||[]))],zk=zoneOf(sc.place),night=/空蕩|empty/i.test(sc.place)||!!sc.night;
+  S.i=j;save();curScene=sc;API.cg&&API.cg.close();phase='play';
+  const names=[...new Set(speakers(sc).concat(sc.extras||[]))],zk=zoneOf(sc.place),night=/空蕩|empty/i.test(sc.place)||!!sc.night;API.cg&&API.cg.stage(zk);
   hud(sc.day,`Month ${sc.m+1} · ${MONTHS[sc.m].title} · Scene ${sc.n}`);
   if(W3.ok){W3.stage(zk,names,{hour:parseInt(sc.time),night,empty:/空蕩|empty/i.test(sc.place),month:sc.m});W3.mode='play';W3.focusNames=null;W3.setTalking(null)}
   const Z=ZONES[zk],who=names[0];
@@ -12010,7 +12047,7 @@ function onArrive(){if(phase==='play'&&curScene)beginTalk(curScene)}
 /* ---- 對話框 ---- */
 const D={lines:[],k:0,typing:false,full:'',done:null,timer:null,p:null,choosing:false};
 function beginTalk(sc){
-  phase='talk';D.gameDone=null;const names=speakers(sc);
+  phase='talk';API.cg&&API.cg.open({lv:4,sc,zone:zoneOf(sc.place||''),zones:ZONES,names:speakers(sc),bust:bustSVG,night:/空蕩|empty/i.test(sc.place||'')});D.gameDone=null;const names=speakers(sc);
   if(W3.ok){W3.mode='talk';W3.target=null;W3.clearTarget();W3.talkFocus(names)}
   $('#obj').hidden=true;linked=new Set();
   const bn=$('#banner');bn.className='banner'+(sc.kind?' '+sc.kind:'');bn.innerHTML=`<p class="kicker">${sc.kind==='event'?'⚡ Surprise Event':sc.kind==='chal'?'★'.repeat(sc.star)+' Manager-Level Dilemma':`Month ${sc.m+1} · Scene ${sc.n}`} DAY ${pad(sc.day)} ${sc.time}</p><h3>${esc(sc.title)}</h3><p>${esc(sc.place)}</p>`;
@@ -12024,7 +12061,7 @@ function nextLine(){
   showLine(D.lines[D.k++]);
 }
 function showLine(p){
-  D.p=p;const box=$('#dlg');box.className='dlg frame '+p.k;
+  D.p=p;API.cg&&API.cg.line(p);const box=$('#dlg');box.className='dlg frame '+p.k;
   const nm=p.k==='npc'?p.n:p.k==='me'?(S.name||'You'):p.k==='sys'?'System':p.k==='mem'?p.lab:'Narrator';$('#view').classList.toggle('memo',p.k==='mem');
   $('#dface').innerHTML=p.k==='npc'?faceHTML(p.n):p.k==='me'?faceHTML('You'):'';
   $('#dname').textContent=nm;$('#dname').style.color=p.k==='npc'?shade(CAST[p.n].c,.35):'';
@@ -12438,7 +12475,7 @@ function rank(){if(S.t<40&&S.r>=30)return 'A Long Road Ahead';if(S.r>=35)return 
 const sgn=v=>v>0?'+'+v:v<0?String(v):'±0';
 const BASE={a:10,t:40,r:18};
 const meterRows=base=>[['a','Value Realized','%'],['t','Trust',''],['r','Risk (lower is better)','']].map(([k,l,u])=>`<div class="meter m${k}"><div class="lab"><span>${l}</span><b>${S[k]}${u} <small>${sgn(S[k]-base[k])}</small></b></div><div class="bar"><i style="width:${S[k]}%"></i></div></div>`).join('');
-function settle(m,cb){SYS.monthEnd(CTX(),m);
+function settle(m,cb){SYS.monthEnd(CTX(),m);API.cg&&API.cg.close();
   phase='menu';if(W3.ok)W3.mode='menu';$('#obj').hidden=true;
   const drift=m<2&&!S.drifted?.[m];if(drift){S.drifted=S.drifted||{};S.drifted[m]=1;S.a=clamp(S.a-3);S.t=clamp(S.t-3);S.r=clamp(S.r+3)}
   const M=MONTHS[m],got=S.un.filter(u=>u.m===m),egg=m===1&&S.f.valueTree&&S.f.roi3&&S.f.revAttr,word=bossWord(),rk=rank();
@@ -12484,7 +12521,7 @@ function ending(){
   return ['An Expensive Toy','Chairman: “In 480 days, we bought a lot of Tokens.” The AI budget drops back to maintenance level. Everything learned in 90 days is still there; next time the math can be clearer.'];
 }
 function final(){
-  phase='menu';if(W3.ok){W3.mode='cover';W3.setLight(17,false)}$('#obj').hidden=true;
+  API.cg&&API.cg.close();phase='menu';if(W3.ok){W3.mode='cover';W3.setLight(17,false)}$('#obj').hidden=true;
   const [et,ed]=ending(),_lg=SYS.legacySave(CTX(),ending()[0]),f=S.f,B=S.boss||{},hidden=B.win&&f.guard&&f.roi3&&f.revAttr&&f.freeTier&&f.onePage;
   const recap=[f.costTag&&['Jay',`From Day ${f.costTag}, broke a one-line bill into tags on every call.`],f.guard&&['Manager Chou',`On Day ${f.guard}, after that NT$470K purchase order, every Agent got brakes.`],
    f.smartToken&&['Andy',`On Day ${f.smartToken}, swapped the 500-page manual for the 3 relevant pages.`],f.roi3&&['Linda',`On Day ${f.roi3}, signed the ROI 160% report.`],
@@ -12623,7 +12660,7 @@ const API={carry:null,onTeardown:null,
     API.onTeardown=null;API.carry=carry||null;
     try{localStorage.setItem(STAGE_KEY,String(n))}catch(e){}
     curN=n;const EN=LANG==='en';_D.documentElement.lang=EN?'en':'zh-Hant';
-    _D.getElementById('app').outerHTML=EN?MARKUP_EN:MARKUP;
+    _D.getElementById('app').outerHTML=EN?MARKUP_EN:MARKUP;CG.close(true);CG.syncBtn();
     const dv=_D.querySelector('.dev');if(dv){dv.textContent=EN?'Developer IMO':'開發者 IMO';dv.setAttribute('aria-label',dv.textContent)}
     ['tip','toast','overlay'].forEach(id=>{const e=_D.getElementById(id);e.hidden=true;e.innerHTML=''});
     const hm=_D.getElementById('hm');
@@ -12632,6 +12669,443 @@ const API={carry:null,onTeardown:null,
     _D.title=EN?TITLE_EN[n]:n===4?'Token 經濟學 15F・AI 導入 210 天':n===3?'AI Ready People 13F・AI 導入 210 天':n===2?'AI Ready Data 11F・AI 導入 210 天':'AI 導入 210 天';
     cur=sandbox();(EN?LEVELS_EN:LEVELS)[n](API,cur.document,cur.window,cur.setInterval,cur.setTimeout,cur.requestAnimationFrame);
   }};
+/* ===== 事件插畫層（CG layer）=====
+   8 份關卡引擎共用這一份。關卡只在三個地方呼叫它：
+     API.cg.stage(zone)  每一幕擺好場景時，記下目前區域（突發事件沿用這個區域的背景）
+     API.cg.open(ctx)    開始一段對話：淡入插畫背景與角色立繪
+     API.cg.line(p)      每一句台詞：切換說話者、表情
+     API.cg.close()      回到走路／選單畫面時淡出
+   美術素材放在 ART：沒有正式圖的角色或場景，自動用暫代圖（向量頭像＋程式畫的辦公室）。 */
+const CG=(()=>{
+  const ART={
+"bg": {
+"pantry": "art/bg_pantry.webp",
+"sales": "art/bg_sales.webp",
+"security": "art/bg_security.webp",
+"lobby": "art/bg_lobby.webp",
+"ceo": "art/bg_ceo.webp",
+"cfo": "art/bg_cfo.webp",
+"prod": "art/bg_prod.webp",
+"L1:training": "art/bg_training.webp",
+"L1:board": "art/bg_board.webp",
+"L2:training": "art/bg_training.webp",
+"L2:board": "art/bg_board.webp",
+"L1:hall": "art/bg_hall.webp",
+"L3:hall": "art/bg_hall.webp",
+"L1:it": "art/bg_it.webp",
+"L1:fin": "art/bg_fin.webp",
+"L1:mydesk": "art/bg_mydesk.webp",
+"L1:wangdesk": "art/bg_wangdesk.webp",
+"L1:legal": "art/bg_legal.webp",
+"L1:ga": "art/bg_ga.webp",
+"L3:seat": "art/bg_mydesk.webp",
+"L4:seat": "art/bg_mydesk.webp",
+"L3:admin": "art/bg_ga.webp",
+"L2:war": "art/bg_war.webp",
+"L2:mfg": "art/bg_mfg.webp",
+"L2:mes": "art/bg_mes.webp",
+"L2:mfgdesk": "art/bg_mfgdesk.webp",
+"L2:rd": "art/bg_rd.webp",
+"L2:rdhead": "art/bg_rdhead.webp",
+"L2:archive": "art/bg_archive.webp",
+"guild": "art/bg_guild.webp",
+"workshop": "art/bg_workshop.webp",
+"purchase": "art/bg_purchase.webp",
+"L3:hr": "art/bg_hr.webp",
+"L3:rest": "art/bg_rest.webp",
+"L3:rest:night": "art/bg_rest.webp",
+"L4:ops": "art/bg_ops.webp",
+"L4:plan": "art/bg_plan.webp",
+"L4:board": "art/bg_boardroom.webp"
+},
+"scene": {
+"L3-1-2": "art/bg_hall_l3.webp",
+"L4-2-1": "art/bg_board.webp"
+},
+"ch": {
+"張課長": {
+"angry": "art/chang_angry.webp",
+"happy": "art/chang_happy.webp",
+"normal": "art/chang_normal.webp",
+"surprised": "art/chang_surprised.webp",
+"worry": "art/chang_worry.webp"
+},
+"阿誠": {
+"angry": "art/cheng_angry.webp",
+"happy": "art/cheng_happy.webp",
+"normal": "art/cheng_normal.webp",
+"surprised": "art/cheng_surprised.webp",
+"worry": "art/cheng_worry.webp"
+},
+"幻覺魔": {
+"angry": "art/hallucinus_angry.webp",
+"happy": "art/hallucinus_happy.webp",
+"normal": "art/hallucinus_normal.webp",
+"surprised": "art/hallucinus_surprised.webp",
+"worry": "art/hallucinus_worry.webp"
+},
+"許博士": {
+"angry": "art/hsu_angry.webp",
+"happy": "art/hsu_happy.webp",
+"normal": "art/hsu_normal.webp",
+"surprised": "art/hsu_surprised.webp",
+"worry": "art/hsu_worry.webp"
+},
+"阿傑": {
+"angry": "art/jay_angry.webp",
+"happy": "art/jay_happy.webp",
+"normal": "art/jay_normal.webp",
+"surprised": "art/jay_surprised.webp",
+"worry": "art/jay_worry.webp"
+},
+"Kevin": {
+"angry": "art/kevin_angry.webp",
+"happy": "art/kevin_happy.webp",
+"normal": "art/kevin_normal.webp",
+"surprised": "art/kevin_surprised.webp",
+"worry": "art/kevin_worry.webp"
+},
+"郭課長": {
+"angry": "art/kuo_angry.webp",
+"happy": "art/kuo_happy.webp",
+"normal": "art/kuo_normal.webp",
+"surprised": "art/kuo_surprised.webp",
+"worry": "art/kuo_worry.webp"
+},
+"林總": {
+"angry": "art/lin_angry.webp",
+"happy": "art/lin_happy.webp",
+"normal": "art/lin_normal.webp",
+"surprised": "art/lin_surprised.webp",
+"worry": "art/lin_worry.webp"
+},
+"Linda": {
+"angry": "art/linda_angry.webp",
+"happy": "art/linda_happy.webp",
+"normal": "art/linda_normal.webp",
+"surprised": "art/linda_surprised.webp",
+"worry": "art/linda_worry.webp"
+},
+"小美": {
+"angry": "art/mei_angry.webp",
+"happy": "art/mei_happy.webp",
+"normal": "art/mei_normal.webp",
+"surprised": "art/mei_surprised.webp",
+"worry": "art/mei_worry.webp"
+},
+"美華姐": {
+"angry": "art/meihua_angry.webp",
+"happy": "art/meihua_happy.webp",
+"normal": "art/meihua_normal.webp",
+"surprised": "art/meihua_surprised.webp",
+"worry": "art/meihua_worry.webp"
+},
+"Vivian": {
+"angry": "art/vivian_angry.webp",
+"happy": "art/vivian_happy.webp",
+"normal": "art/vivian_normal.webp",
+"surprised": "art/vivian_surprised.webp",
+"worry": "art/vivian_worry.webp"
+},
+"王經理": {
+"angry": "art/wang_angry.webp",
+"happy": "art/wang_happy.webp",
+"normal": "art/wang_normal.webp",
+"surprised": "art/wang_surprised.webp",
+"worry": "art/wang_worry.webp"
+},
+"你": {
+"angry": "art/you_angry.webp",
+"happy": "art/you_happy.webp",
+"normal": "art/you_normal.webp",
+"surprised": "art/you_surprised.webp",
+"worry": "art/you_worry.webp"
+},
+"阿志": {
+"angry": "art/zhi_angry.webp",
+"happy": "art/zhi_happy.webp",
+"normal": "art/zhi_normal.webp",
+"surprised": "art/zhi_surprised.webp",
+"worry": "art/zhi_worry.webp"
+},
+"Grace": {
+"normal": "art/grace_normal.webp",
+"happy": "art/grace_happy.webp",
+"worry": "art/grace_worry.webp",
+"surprised": "art/grace_surprised.webp",
+"angry": "art/grace_angry.webp"
+},
+"小安": {
+"angry": "art/an_angry.webp",
+"happy": "art/an_happy.webp",
+"normal": "art/an_normal.webp",
+"surprised": "art/an_surprised.webp",
+"worry": "art/an_worry.webp"
+},
+"周經理": {
+"angry": "art/chou_angry.webp",
+"happy": "art/chou_happy.webp",
+"normal": "art/chou_normal.webp",
+"surprised": "art/chou_surprised.webp",
+"worry": "art/chou_worry.webp"
+},
+"洪教授": {
+"angry": "art/hung_angry.webp",
+"happy": "art/hung_happy.webp",
+"normal": "art/hung_normal.webp",
+"surprised": "art/hung_surprised.webp",
+"worry": "art/hung_worry.webp"
+},
+"阿凱": {
+"angry": "art/kai_angry.webp",
+"happy": "art/kai_happy.webp",
+"normal": "art/kai_normal.webp",
+"surprised": "art/kai_surprised.webp",
+"worry": "art/kai_worry.webp"
+},
+"遺忘魔": {
+"angry": "art/oblivio_angry.webp",
+"happy": "art/oblivio_happy.webp",
+"normal": "art/oblivio_normal.webp",
+"surprised": "art/oblivio_surprised.webp",
+"worry": "art/oblivio_worry.webp"
+},
+"業務經理": {
+"normal": "art/salesmgr_normal.webp",
+"happy": "art/salesmgr_happy.webp",
+"worry": "art/salesmgr_worry.webp",
+"surprised": "art/salesmgr_surprised.webp",
+"angry": "art/salesmgr_angry.webp"
+},
+"秀琴": {
+"angry": "art/xiuqin_angry.webp",
+"happy": "art/xiuqin_happy.webp",
+"normal": "art/xiuqin_normal.webp",
+"surprised": "art/xiuqin_surprised.webp",
+"worry": "art/xiuqin_worry.webp"
+},
+"董事長": {
+"angry": "art/chairman_angry.webp",
+"happy": "art/chairman_happy.webp",
+"normal": "art/chairman_normal.webp",
+"surprised": "art/chairman_surprised.webp",
+"worry": "art/chairman_worry.webp"
+},
+"Eric": {
+"angry": "art/eric_angry.webp",
+"happy": "art/eric_happy.webp",
+"normal": "art/eric_normal.webp",
+"surprised": "art/eric_surprised.webp",
+"worry": "art/eric_worry.webp"
+},
+"吞金獸": {
+"angry": "art/goldmaw_angry.webp",
+"happy": "art/goldmaw_happy.webp",
+"normal": "art/goldmaw_normal.webp",
+"surprised": "art/goldmaw_surprised.webp",
+"worry": "art/goldmaw_worry.webp"
+},
+"蘇處長": {
+"angry": "art/su_angry.webp",
+"happy": "art/su_happy.webp",
+"normal": "art/su_normal.webp",
+"surprised": "art/su_surprised.webp",
+"worry": "art/su_worry.webp"
+},
+"陳律師": {
+"normal": "art/chen_normal.webp",
+"happy": "art/chen_happy.webp",
+"worry": "art/chen_worry.webp",
+"surprised": "art/chen_surprised.webp",
+"angry": "art/chen_angry.webp"
+}
+}
+};
+  const IDMAP={"You":"你","President Lin":"林總","Manager Wang":"王經理","Mei":"小美","Chief Chang":"張課長","Vivian":"Vivian","Jimmy":"阿志","Linda":"Linda","Auntie May":"美華姐","Jay":"阿傑","Counsel Chen":"陳律師","Sales Manager":"業務經理","Andy":"小安","Colleague A":"同事 A","Colleague B":"同事 B","Sam":"阿誠","Chief Kuo":"郭課長","Dr. Hsu":"許博士","Kevin":"Kevin","Chairman":"董事長","Hallucinus":"幻覺魔","Grace":"Grace","Manager Chou":"周經理","Helen":"秀琴","Prof. Hung":"洪教授","Kai":"阿凱","Oblivio":"遺忘魔","Director Su":"蘇處長","Eric":"Eric","Goldmaw":"吞金獸"};
+  const KEY='ai210-cg';
+  let on=true;try{on=localStorage.getItem(KEY)!=='0'}catch(e){}
+  let ctx=null,slots=[],lastZone='it',el=null,closeT=null,cache={};
+  const EN=()=>LANG==='en';
+  const id=n=>IDMAP[n]||n;
+  // 已有正式立繪時，沒有立繪的角色不上舞台，改在對話框顯示像素頭像，避免向量暫代圖和插畫混在一起
+  const HAS=Object.keys(ART.ch||{}).length>0;
+  const hasArt=n=>!!(ART.ch||{})[id(n)];
+  const onStage=n=>!HAS||hasArt(n);
+  const THEME={ceo:'exec',cfo:'exec',rdhead:'exec',legal:'exec',hall:'hall',board:'meeting',training:'meeting',guild:'meeting',war:'meeting',workshop:'meeting',plan:'meeting',
+    pantry:'pantry',rest:'pantry',lobby:'lobby',mes:'server',ops:'server',mfg:'server',security:'server',lab:'server',nas:'server',archive:'server'};
+
+  /* ---------- 表情：依台詞的語氣判斷；正式立繪缺該表情時退回 normal ---------- */
+  const EXP=[['angry',/生氣|怒|拍桌|！！|吼|夠了|(slams|angry|furious|enough!|!!)/i],
+    ['surprised',/啊！|什麼？|欸？|！？|嚇|咦|(what\?|huh\?|!\?|whoa|wait,)/i],
+    ['worry',/嘆氣|（沉默|（小聲|唉|糟|擔心|怎麼辦|頭痛|……$|(sighs|\(silence|\(quietly|\(pause|worried|uh-oh|\.\.\.$)/i],
+    ['happy',/哈|耶|太好了|（笑|開心|很好|謝謝|讚|(haha|yay|great|smiles|laughs|thank|nice|perfect)/i]];
+  const expr=t=>{for(const [k,re] of EXP)if(re.test(t))return k;return 'normal'};
+  const EMO={angry:'💢',surprised:'❗',worry:'💦',happy:'♪'};
+
+  /* ---------- 素材查詢 ---------- */
+  const sceneKey=c=>c.sc.kind?`L${c.lv}-${c.sc.kind}-${c.sc.id||c.sc.title}`:`L${c.lv}-${c.sc.m}-${c.sc.n}`;
+  // 標題寫著凌晨、深夜等時段的突發事件（只看事件，不看主線：主線的時間已寫在 time 欄位），改用夜晚色調
+  const NIGHT_TITLE=/凌晨|深夜|半夜|午夜|夜班|midnight|late[- ]night|\b0?[0-4]:\d\d\s*AM\b/i;
+  const isNight=c=>{const h=parseInt(c.sc.time)||10;return !!c.night||h>=19||h<6||(!!c.sc.kind&&NIGHT_TITLE.test(c.sc.title||''))};
+  function bgFor(c){
+    const B=ART.bg||{},n=isNight(c);
+    const nu=n&&(B[`L${c.lv}:${c.zone}:night`]||B[`${c.zone}:night`]);
+    if(nu)return {url:nu,ph:false,dim:false};
+    const u=(ART.scene||{})[sceneKey(c)]||B[`L${c.lv}:${c.zone}`]||B[c.zone];
+    // 正式背景沒有夜景版時，由程式調暗；暫代背景本身已依時間調光
+    return u?{url:u,ph:false,dim:n}:{url:placeholderBG(c),ph:true,dim:false};
+  }
+  function chFor(name,ex){
+    const a=(ART.ch||{})[id(name)];
+    if(a&&(a[ex]||a.normal))return {url:a[ex]||a.normal,ph:false};
+    return {url:placeholderCH(name),ph:true};
+  }
+
+  /* ---------- 暫代立繪：沿用關卡的向量頭像，去掉底色放大 ---------- */
+  function placeholderCH(name){
+    const k='c:'+LANG+':'+name;if(cache[k])return cache[k];
+    let svg='';try{svg=ctx.bust(name)}catch(e){}
+    svg=svg.replace(/^<svg[^>]*>|<\/svg>$/g,'').replace(/<rect width="64" height="64"[^>]*\/>/,'');
+    return cache[k]='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="4 6 56 58">${svg}</svg>`);
+  }
+
+  /* ---------- 暫代背景：依區域類型畫一間辦公室，依時間調光 ---------- */
+  function placeholderBG(c){
+    const hour=parseInt(c.sc.time)||10,night=isNight(c),dusk=!night&&hour>=16;
+    const th=THEME[c.zone]||'office',k=`b:${th}:${night?'n':dusk?'d':'m'}`;if(cache[k])return cache[k];
+    const P={office:['#c9c1ad','#b3aa94','#6c7a88','#55616e'],exec:['#cdbb9c','#b49c78','#8a6040','#6e4a30'],hall:['#c4b8a8','#a99a86','#86303a','#6a2530'],
+      meeting:['#cfc8b8','#b8af9c','#5f6b78','#4b5560'],pantry:['#dcd5c4','#c6bea9','#ddd7c9','#bdb5a3'],lobby:['#d2ccc0','#b9b2a4','#9a958c','#7e7a72'],
+      server:['#8d9bb0','#748399','#3f4b5e','#2f3949']}[th];
+    const sky=night?['#1b2740','#2d3a5c']:dusk?['#f6b26b','#f7d9a6']:['#fff3d6','#ffe6b0'];
+    const light=night?'rgba(150,180,255,.10)':dusk?'rgba(255,170,90,.30)':'rgba(255,226,160,.34)';
+    const dim=night?.42:dusk?.12:0;
+    let w='';
+    for(const x of [210,640,1070]){
+      w+=`<rect x="${x}" y="120" width="320" height="300" rx="4" fill="url(#sky)"/>`;
+      for(let y=128;y<414;y+=16)w+=`<rect x="${x}" y="${y}" width="320" height="9" fill="${night?'#c9cfdc':'#f4ead2'}" opacity="${night?.25:.62}"/>`;
+      w+=`<rect x="${x-10}" y="110" width="340" height="320" rx="6" fill="none" stroke="${P[1]}" stroke-width="20"/>`;
+      w+=`<polygon points="${x},420 ${x+320},420 ${x+520},900 ${x-140},900" fill="${light}"/>`;
+    }
+    const desk=(x,y,s)=>`<g transform="translate(${x} ${y}) scale(${s})"><rect x="-130" y="0" width="260" height="22" rx="3" fill="#b8925f"/><rect x="-120" y="22" width="12" height="90" fill="#7d6040"/><rect x="108" y="22" width="12" height="90" fill="#7d6040"/>`+
+      `<rect x="-70" y="-92" width="120" height="80" rx="5" fill="#2b3240"/><rect x="-63" y="-85" width="106" height="64" rx="2" fill="${night?'#7fb2ff':'#9fc6e8'}" opacity=".85"/><rect x="-16" y="-12" width="14" height="12" fill="#2b3240"/>`+
+      `<rect x="60" y="-46" width="40" height="46" fill="#e8e1cf"/><rect x="64" y="-60" width="34" height="14" fill="#d9b45a"/><rect x="-118" y="-20" width="36" height="20" rx="2" fill="#f2ead6"/></g>`;
+    const extra={
+      exec:`<rect x="1350" y="260" width="200" height="420" fill="#6e4a30"/>${[300,380,460,540].map(y=>`<rect x="1362" y="${y}" width="176" height="8" fill="#4e3422"/><rect x="1370" y="${y-56}" width="${60+y%70}" height="54" fill="#c79d5b" opacity=".8"/>`).join('')}`,
+      hall:`<rect x="560" y="80" width="480" height="270" fill="#f2ead6" stroke="#3a3a46" stroke-width="10"/><text x="800" y="230" font-family="sans-serif" font-size="58" font-weight="900" fill="#2f3949" text-anchor="middle">AI First 2027</text>`,
+      meeting:`<ellipse cx="800" cy="720" rx="520" ry="110" fill="#6e5236"/><ellipse cx="800" cy="706" rx="500" ry="98" fill="#8a6a46"/><rect x="600" y="140" width="400" height="240" fill="#e9eef4" stroke="#3a3a46" stroke-width="8"/><polyline points="640,330 720,290 800,305 880,240 960,210" fill="none" stroke="#86a9ff" stroke-width="10"/>`,
+      pantry:`<rect x="1260" y="380" width="300" height="300" fill="#e8e3d6"/><rect x="1300" y="320" width="120" height="120" rx="8" fill="#3a3a46"/><rect x="1440" y="250" width="100" height="190" rx="6" fill="#dfe6ea" stroke="#a7b0b6" stroke-width="5"/>`,
+      server:[0,1,2,3].map(i=>`<rect x="${120+i*380}" y="300" width="200" height="420" fill="#1e2532"/>${[0,1,2,3,4,5,6,7].map(j=>`<rect x="${136+i*380}" y="${320+j*48}" width="168" height="34" fill="#2c3546"/><circle cx="${150+i*380}" cy="${337+j*48}" r="4" fill="${(i+j)%3?'#63d6a0':'#d9b45a'}"/>`).join('')}`).join(''),
+      lobby:`<rect x="620" y="200" width="360" height="520" fill="#9aa3ad"/><rect x="630" y="210" width="168" height="510" fill="#b8c0c8"/><rect x="802" y="210" width="168" height="510" fill="#b8c0c8"/><rect x="760" y="150" width="80" height="34" rx="4" fill="#1e2532"/><text x="800" y="176" font-family="monospace" font-size="24" fill="#d9b45a" text-anchor="middle">▲▼</text>`
+    }[th]||'';
+    const showWindows=th!=='server'&&th!=='lobby';
+    const svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
+<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${sky[0]}"/><stop offset="1" stop-color="${sky[1]}"/></linearGradient>
+<linearGradient id="wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${P[0]}"/><stop offset="1" stop-color="${P[1]}"/></linearGradient>
+<linearGradient id="floor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${P[2]}"/><stop offset="1" stop-color="${P[3]}"/></linearGradient>
+<radialGradient id="vg" cx=".5" cy=".45" r=".75"><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".55"/></radialGradient>
+<filter id="soft"><feGaussianBlur stdDeviation="2.2"/></filter><filter id="far"><feGaussianBlur stdDeviation="5"/></filter></defs>
+<rect width="1600" height="560" fill="url(#wall)"/><rect y="540" width="1600" height="360" fill="url(#floor)"/><rect y="536" width="1600" height="12" fill="${P[3]}" opacity=".6"/>
+<g filter="url(#far)">${showWindows?w:''}${extra}</g>
+<g filter="url(#soft)">${th==='server'||th==='meeting'||th==='hall'?'':desk(330,640,1.15)+desk(1270,650,1.15)}</g>
+<circle cx="800" cy="70" r="34" fill="#f2ead6" stroke="#5a4a36" stroke-width="6" filter="url(#soft)"/>
+<rect width="1600" height="900" fill="#0a1030" opacity="${dim}"/><rect width="1600" height="900" fill="url(#vg)"/></svg>`;
+    return cache[k]='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);
+  }
+
+  /* ---------- 畫面 ---------- */
+  function mount(){
+    const v=_D.getElementById('view');if(!v)return null;
+    let e=_D.getElementById('cg');
+    if(!e){e=_D.createElement('div');e.id='cg';e.className='cg';e.setAttribute('aria-hidden','true');v.insertBefore(e,_D.getElementById('dlg'))}
+    e.innerHTML='<div class="cgbg"></div><div class="cgshade"></div><div class="cgstage"></div><div class="cgplace"></div><div class="cgtag" hidden></div>';
+    return e;
+  }
+  // 依舞台的寬高決定每個人的大小：直式手機畫面很窄，不能照桌機的高度比例放大，否則三個人會疊在一起
+  function layout(){
+    if(!el)return;
+    const st=el.querySelector('.cgstage'),n=slots.length,W=st.clientWidth||1,H=st.clientHeight||1;
+    const X=n===1?[50]:n===2?[27,73]:[18,50,82];
+    const slotW=W*(n===1?0.7:n===2?0.56:0.42);            // 每人可用的寬度（略有重疊）
+    const maxH=H*(W/H<0.8?0.56:0.66);                        // 直式畫面人物矮一點，避免頂到天花板
+    const h=Math.min(maxH,slotW*1.5),w=h/1.5;                // 立繪是 2:3
+    const bottom=W/H<0.8?Math.max(H*0.17,150):H*0.10;        // 直式畫面對話框較高，人物往上留空間
+    slots.forEach((s,i)=>{const st2=s.node.style;st2.left=X[i]+'%';st2.width=w+'px';st2.height=h+'px';st2.bottom=bottom+'px';
+      s.node.classList.toggle('flip',s.me?false:X[i]>50)});
+  }
+  addEventListener('resize',()=>{clearTimeout(layout._t);layout._t=setTimeout(layout,120)});
+  function addSlot(name,me){
+    const node=_D.createElement('div');node.className='cgch';
+    node.innerHTML='<img alt=""><span class="emo"></span>';
+    el.querySelector('.cgstage').appendChild(node);
+    const s={name,me,node,ex:'',t:0};setFace(s,'normal');
+    requestAnimationFrame(()=>requestAnimationFrame(()=>node.classList.add('show')));
+    return s;
+  }
+  function setFace(s,ex){
+    if(s.ex===ex)return;s.ex=ex;
+    const a=chFor(s.name,ex),img=s.node.querySelector('img');
+    if(img.getAttribute('src')!==a.url)img.src=a.url;
+    s.node.classList.toggle('ph',a.ph);
+    const emo=s.node.querySelector('.emo');
+    if(a.ph&&EMO[ex]){emo.textContent=EMO[ex];emo.classList.remove('pop');void emo.offsetWidth;emo.classList.add('pop')}else emo.classList.remove('pop');
+    updateTag();
+  }
+  function updateTag(){
+    if(!el)return;const t=el.querySelector('.cgtag');
+    const ph=el.dataset.phbg==='1'||slots.some(s=>s.node.classList.contains('ph'));
+    t.hidden=!ph;t.textContent=EN()?'Placeholder art':'暫代圖';
+  }
+
+  function open(c){
+    if(!on)return;
+    clearTimeout(closeT);
+    if(c.sc&&c.sc.kind)c.zone=lastZone; else lastZone=c.zone||lastZone;
+    ctx=c;el=mount();if(!el)return;
+    const bg=bgFor(c),bgel=el.querySelector('.cgbg');bgel.style.backgroundImage=`url("${bg.url}")`;bgel.classList.toggle('night',bg.dim);el.dataset.phbg=bg.ph?'1':'0';
+    // 有專屬背景的幕，地點標籤用劇本的地點文字（例如第四關借用主管會議室）
+    const own=!c.sc.kind&&(ART.scene||{})[sceneKey(c)];
+    el.querySelector('.cgplace').textContent=own?(c.sc.place||'').split(/[，,]/)[0]:(((c.zones||{})[c.zone]||{}).n||'');
+    slots=[];
+    const npcs=(c.names||[]).filter(onStage).slice(0,2);
+    if(onStage(EN()?'You':'你'))slots.push(addSlot(EN()?'You':'你',true));
+    npcs.forEach(n=>slots.push(addSlot(n,false)));
+    // 玩家固定在左邊
+    slots.sort((a,b)=>(b.me?1:0)-(a.me?1:0));
+    layout();updateTag();
+    _D.getElementById('view').classList.add('cg-on');
+    requestAnimationFrame(()=>requestAnimationFrame(()=>el&&el.classList.add('in')));
+  }
+  function line(p){
+    if(!ctx||!el)return;
+    el.classList.toggle('nar',p.k==='nar'||p.k==='sys');
+    let who=p.k==='npc'?p.n:p.k==='me'?(EN()?'You':'你'):null;
+    const v=_D.getElementById('view');if(v)v.classList.toggle('cg-face',!!who&&!onStage(who));
+    if(who&&!onStage(who))who=null;
+    if(who&&!slots.some(s=>s.name===who)){
+      // 新說話者上場：換掉最久沒說話的 NPC
+      const npc=slots.filter(s=>!s.me);
+      if(slots.length>=3&&npc.length){const old=npc.sort((a,b)=>a.t-b.t)[0];old.node.remove();slots.splice(slots.indexOf(old),1)}
+      slots.push(addSlot(who,false));slots.sort((a,b)=>(b.me?1:0)-(a.me?1:0));layout();
+    }
+    const ex=expr(p.t||'');
+    slots.forEach(s=>{const act=s.name===who;s.node.classList.toggle('on',act);if(act){s.t=Date.now();setFace(s,ex)}});
+  }
+  function close(now){
+    if(!el){ctx=null;return}
+    const e=el,v=_D.getElementById('view');
+    e.classList.remove('in');if(v)v.classList.remove('cg-on','cg-face');
+    ctx=null;el=null;slots=[];
+    if(now){e.remove();return}
+    closeT=setTimeout(()=>e.remove(),480);
+  }
+  function stage(z){if(z)lastZone=z}
+  function setOn(v){on=v;try{localStorage.setItem(KEY,v?'1':'0')}catch(e){}if(!v)close(true);syncBtn()}
+  function syncBtn(){const b=_D.querySelector('.cgbtn');if(!b)return;b.setAttribute('aria-pressed',on?'true':'false');const t=EN()?(on?'Art On':'Art Off'):(on?'插畫 開':'插畫 關');b.innerHTML=`<span class="i">🖼</span><span class="t">${t}</span>`;b.setAttribute('aria-label',t);b.title=t}
+  _D.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('.cgbtn');if(!b)return;e.preventDefault();e.stopPropagation();setOn(!on)},true);
+  return {open,line,close,stage,syncBtn,get on(){return on},_expr:expr};
+})();
+API.cg=CG;
+
 let first=1;try{const sk=localStorage.getItem(STAGE_KEY);if(sk==='2')first=2;else if(sk==='3')first=3;else if(sk==='4')first=4}catch(e){}
 _D.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('.lang');if(!b)return;e.preventDefault();e.stopPropagation();
   const _cv=_D.getElementById('cover'),_play=!!(_cv&&_cv.hidden);const _sp=_D.getElementById('sysPanel');if(_sp)_sp.remove();LANG=LANG==='en'?'zh':'en';try{localStorage.setItem(LANG_KEY,LANG)}catch(x){}API.go(curN,null);SYS.chrome();if(_play)setTimeout(()=>{const c=_D.getElementById('cont');if(c)c.click()},80)},true);
